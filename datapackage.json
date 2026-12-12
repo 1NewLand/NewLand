@@ -1,0 +1,141 @@
+{
+ "name": "newland",
+ "title": "NewLand: a curated data set of new land since 1972",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Creative Commons Attribution 4.0"
+  }
+ ],
+ "resources": [
+  {
+   "name": "catalogue",
+   "path": "data/catalogue.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": "schema/catalogue.schema.json",
+   "hash": "sha256:bf2872ea5c6ae57cc29c0ba56095064314e3e723fb839631d6683ff89794fda4",
+   "rows": 162
+  },
+  {
+   "name": "confirming_images",
+   "path": "data/confirming_images.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Dated images used to check 46 entries (image before and image after), with sensor, state seen, scene identifiers and Earth Engine assets",
+   "schema": {
+    "fields": [
+     {
+      "name": "persistent_id",
+      "type": "string"
+     },
+     {
+      "name": "image",
+      "type": "integer"
+     },
+     {
+      "name": "date",
+      "type": "date"
+     },
+     {
+      "name": "sensor",
+      "type": "string"
+     },
+     {
+      "name": "state",
+      "type": "string",
+      "constraints": {
+       "enum": [
+        "under_ice",
+        "in_contact",
+        "island",
+        "absent",
+        "present",
+        "new_coast",
+        "nearly_isolated",
+        "nearly_gone"
+       ]
+      }
+     },
+     {
+      "name": "scene_ids",
+      "type": "string"
+     },
+     {
+      "name": "ee_assets",
+      "type": "string"
+     },
+     {
+      "name": "chip_side_km",
+      "type": "number"
+     },
+     {
+      "name": "note",
+      "type": "string"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "fields": "persistent_id",
+      "reference": {
+       "resource": "catalogue",
+       "fields": "persistent_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "v07_islands",
+   "path": "data/v07/islands_v07.geojson",
+   "format": "geojson",
+   "mediatype": "application/geo+json",
+   "encoding": "utf-8",
+   "description": "Greenland screening v0.7.0: every island seen in 2022-2025 in the screened tiles, with its per-epoch history and v0.7 status",
+   "hash": "sha256:82eb43af192a78d49ded508bfb325c639d8da345f2c43ae23ef22c82fb828ff8"
+  },
+  {
+   "name": "v07_candidates",
+   "path": "data/v07/candidates_v07.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Greenland screening v0.7.0: candidates (new, revealed, in contact with ice), triage signal and verdict of the visual verification",
+   "hash": "sha256:fcad1f823302e836dfcd9fc58c3751e5ed9a173898617ac4c8517f24a7a30306",
+   "rows": 599
+  },
+  {
+   "name": "v07_tiles",
+   "path": "data/v07/tiles_v07.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Greenland screening v0.7.0: status of the 570 tiles",
+   "hash": "sha256:8ee99912dc82881104ba8e58feba87ffa324b5c7527e670a18c316506461f855",
+   "rows": 570
+  },
+  {
+   "name": "v07_verification",
+   "path": "validation/v07/verification_v07.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Greenland screening v0.7.0: visual verification register (one row per candidate read)",
+   "hash": "sha256:f60df1496256381b853448abc4b99d9b7a2c66b0691ee1e74a47a54d7da69afb",
+   "rows": 246
+  },
+  {
+   "name": "v07_first_reports",
+   "path": "data/v07/first_reports_v07.geojson",
+   "format": "geojson",
+   "mediatype": "application/geo+json",
+   "encoding": "utf-8",
+   "description": "Outlines of the islands whose emergence is first reported by NewLand (and of the two islands reclassified as known in 0.7.1), with dating, v0.7 status and distance to the 2000-2020 new-coastline dataset; described in validation/v07/ILES_NOUVELLES_v07.md",
+   "hash": "sha256:ffebcd80b64e8238447c37b46d1b6a22841d3eaf9aac5f94ccddba050bf3991b"
+  }
+ ],
+ "version": "0.12.0"
+}

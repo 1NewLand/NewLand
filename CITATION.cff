@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "NewLand: a curated data set of new land since 1972"
+version: "0.12.0"
+date-released: "2026-12-06"
+type: dataset
+license: CC-BY-4.0
+authors:
+  - family-names: "Attali"
+    given-names: "Clément"
+    affiliation: "Independent researcher, Rennes, France"
+    orcid: "https://orcid.org/0009-0008-8104-2275"
+keywords:
+  - new land
+  - new islands
+  - glacier retreat
+  - Landsat
+  - Greenland
+  - Upernavik Isstrøm
+  - Zachariae Isstrøm
+  - pre-registration
+  - remote sensing
+abstract: >-
+  Catalogue of 162 natural lands emerged since 23 July 1972 (156 current, 6 retracted and kept for the record), each with a
+  persistent identifier, an evidence level and its sources; eighteen islands are reported for the first time (seventeen in
+  front of Greenland glaciers, read on dated Landsat and Sentinel-2 images and checked visually by the author, and one in
+  Alaska, checked by the author), each with the record of the search for prior mentions. The satellite screening methods used
+  to find candidates did not pass their pre-registered tests and serve only to find candidates.

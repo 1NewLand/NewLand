@@ -1,0 +1,10 @@
+Data (data/, schema/, docs/catalogue.geojson, validation material and documentation)
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Copyright (c) 2026 Clément Attali
+
+You may share and adapt the data for any purpose, including commercially, provided you give appropriate credit (cite the version and its DOI, see CITATION.cff), provide a link to the licence and indicate if changes were made.
+
+Third-party data keep their own terms: Landsat (USGS, public domain), Sentinel-2 and Copernicus DEM (Copernicus licence), JRC Global Surface Water (CC BY 4.0), RGI 7 (CC BY 4.0), GIMP (NSIDC), OpenStreetMap (ODbL; used for comparison only, not redistributed).
