@@ -1,0 +1,45 @@
+{
+ "cellules_tirees": 60,
+ "cellules_evaluables": 26,
+ "par_strate": {
+  "A": {
+   "tirees": 45,
+   "evaluables": 19
+  },
+  "B": {
+   "tirees": 15,
+   "evaluables": 7
+  }
+ },
+ "iles_nouvelles_reference": 1,
+ "retrouvees": 0,
+ "detections": 3,
+ "detections_correctes": 0,
+ "rappel": 0.0,
+ "rappel_se": 0.0,
+ "rappel_ic95": [
+  0.0,
+  0.0
+ ],
+ "rappel_brut": 0.0,
+ "rappel_brut_wilson": [
+  0.0,
+  0.7934567085261071
+ ],
+ "precision": 0.0,
+ "precision_se": 0.0,
+ "precision_ic95": [
+  0.0,
+  0.0
+ ],
+ "precision_brute": 0.0,
+ "precision_brute_wilson": [
+  0.0,
+  0.5615060804490177
+ ],
+ "seuils": {
+  "rappel": 0.8,
+  "precision": 0.8
+ },
+ "verdict": "échec"
+}

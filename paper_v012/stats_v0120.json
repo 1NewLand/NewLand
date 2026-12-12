@@ -1,0 +1,120 @@
+{
+ "n_total": 162,
+ "n_active": 156,
+ "n_retracted": 6,
+ "retracted_ids": [
+  "TN-0110",
+  "TN-0158",
+  "TN-0159",
+  "TN-0160",
+  "TN-0161",
+  "TN-0162"
+ ],
+ "entity": {
+  "island": 135,
+  "attached_land": 11,
+  "zone": 10
+ },
+ "genesis": {
+  "Glacier retreat": 102,
+  "Volcanism": 33,
+  "Tectonic or isostatic uplift": 8,
+  "Ice-shelf break-up": 4,
+  "Sedimentation": 4,
+  "Mud volcano": 4,
+  "Lake or sea-level fall": 1
+ },
+ "evidence": {
+  "B": 83,
+  "A": 47,
+  "C": 26
+ },
+ "novelty": {
+  "known": 138,
+  "first_scientific_report": 18
+ },
+ "status": {
+  "present": 131,
+  "disappeared": 21,
+  "destroyed": 1,
+  "ongoing": 1,
+  "unknown": 2
+ },
+ "region": {
+  "Russian Arctic": 14,
+  "Svalbard": 7,
+  "Greenland": 64,
+  "Iceland": 2,
+  "Other regions": 47,
+  "Alaska": 3,
+  "Antarctica": 18,
+  "Canadian Arctic": 1
+ },
+ "since1972": 150,
+ "island_area": {
+  "n_islands": 135,
+  "n_with_area": 91,
+  "median": 1.4,
+  "min": 0.02,
+  "max": 2598.0,
+  "n_below_0.5": 29
+ },
+ "emergence_by_decade_upper_bound": {
+  "1970": 10,
+  "1980": 10,
+  "1990": 12,
+  "2000": 34,
+  "2010": 63,
+  "2020": 22
+ },
+ "first_reports": {
+  "n": 18,
+  "ids": [
+   "TN-0089",
+   "TN-0107",
+   "TN-0108",
+   "TN-0109",
+   "TN-0111",
+   "TN-0112",
+   "TN-0113",
+   "TN-0114",
+   "TN-0116",
+   "TN-0117",
+   "TN-0118",
+   "TN-0120",
+   "TN-0121",
+   "TN-0122",
+   "TN-0123",
+   "TN-0124",
+   "TN-0125",
+   "TN-0127"
+  ],
+  "regions": {
+   "Greenland": 17,
+   "Alaska": 1
+  },
+  "area_median": 0.102,
+  "n_below_0.5": 14,
+  "novelty": {
+   "first_scientific_report": 18
+  }
+ },
+ "added_in_0.12": [
+  "TN-0147",
+  "TN-0148",
+  "TN-0149",
+  "TN-0150",
+  "TN-0151",
+  "TN-0152",
+  "TN-0153",
+  "TN-0154",
+  "TN-0155",
+  "TN-0156",
+  "TN-0157",
+  "TN-0158",
+  "TN-0159",
+  "TN-0160",
+  "TN-0161",
+  "TN-0162"
+ ]
+}
