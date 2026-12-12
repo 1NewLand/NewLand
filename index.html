@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewLand map</title>
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+<meta name="description" content="NewLand: islands and other land that appeared naturally since 1972, with dates, evidence, sources and before-and-after satellite images.">
+<link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+<style>
+/* VOICE: a hydrographer's notice of new land, precise and calm, for researchers and the public.
+   IDEA: the chart correction slip: every new land as a dated, sourced entry you can check.
+   PICTURE: the map itself, full height, with a before/after swipe on the selected land.
+   COLOUR and TYPE: sea blue ground in the header, white working panel, genesis colours of the article; Inter Tight + Inter where installed, else system fonts (no web font, no third-party request).
+   LAYOUT: header, panel (explore / entry) on the left, map on the right; stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#14202b,#e6edf3);--mute:light-dark(#5b6876,#9fb0c0);--line:light-dark(#dde3ea,#26333f);--sea:light-dark(#0b4a6f,#0b4a6f);--soft:light-dark(#f2f6f9,#16212c);--accent:#e4572e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
+header{background:var(--sea);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+header h1{font:700 22px/1.1 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+header p{margin:0;font-size:13px;opacity:.85;flex:1 1 260px}
+header .hb{display:flex;gap:8px;align-items:center}
+header button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;color:#fff}
+header button[aria-pressed=true]{background:#fff;color:var(--sea)}
+.main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);min-height:0}
+#map{height:100%;min-height:300px;background:light-dark(#cfe0ea,#0b2230)}
+@media(max-width:760px){body{overflow:auto}.app{height:auto}.main{grid-template-columns:minmax(0,1fr)}#map{height:58vh;order:-1}.panel{max-height:none}}
+@media(max-width:480px){header{padding:8px 12px;gap:8px}header p{font-size:12px;flex-basis:100%}.leaflet-control-attribution{font-size:9.5px;line-height:1.3}}
+</style>
+<div class="app">
+<header>
+  <h1>NewLand</h1>
+  <p id="tagline">Islands and other land that appeared naturally since 1972: dates, evidence, sources and before/after satellite images.</p>
+  <div class="hb">
+    <button id="lang-en" aria-pressed="true" title="English">EN</button>
+    <button id="lang-fr" aria-pressed="false" title="Français">FR</button>
+    <button id="about-btn" data-t="about">About</button>
+  </div>
+</header>
+<div class="main">
+<style>
+.panel{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;max-height:100%;background:var(--bg)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px;min-height:44px;cursor:pointer;font-weight:600;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sea)}
+.pane{overflow-y:auto;padding:14px 16px 24px;flex:1}
+.pane[hidden]{display:none}
+.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:16px}
+.count{margin:10px 0 4px;font-weight:600}
+details.f{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px 10px}
+details.f summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--sea)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
+.n{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.range input{width:100%}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list li{display:flex;gap:8px;align-items:baseline;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.list li:hover,.list li:focus{background:var(--soft)}
+.list .nm{flex:1;font-size:14px}
+.list .yr{color:var(--mute);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list .id{color:var(--mute);font-size:12px}
+.muted{color:var(--mute);font-size:13px}
+</style>
+<aside class="panel">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-explore" aria-selected="true" data-t="explore">Explore</button>
+    <button role="tab" id="tab-entry" aria-selected="false" data-t="entry">Entry</button>
+  </div>
+  <section class="pane" id="pane-explore">
+    <input class="search" id="q" type="search" placeholder="Search a name, region or ID (TN-0124)" data-tp="search" autocomplete="off">
+    <p class="count" id="count"></p>
+    <details class="f" open><summary data-t="origin">Origin</summary><div id="f-gen"></div></details>
+    <details class="f"><summary data-t="type">Type</summary><div id="f-type"></div></details>
+    <details class="f"><summary data-t="status">Status at the latest observation</summary><div id="f-status"></div>
+      <label class="chk"><input type="checkbox" id="f-retracted"> <span data-t="showRetracted">Show retracted entries</span></label></details>
+    <details class="f"><summary data-t="evidence">Evidence level</summary><div id="f-ev"></div></details>
+    <details class="f"><summary data-t="period">Period of emergence</summary>
+      <div class="range"><label><span data-t="from">From</span> <output id="y0o"></output><input type="range" id="y0" min="1972" max="2026" value="1972"></label>
+      <label><span data-t="to">To</span> <output id="y1o"></output><input type="range" id="y1" min="1972" max="2026" value="2026"></label></div>
+      <p class="muted" data-t="periodNote">Latest possible year of emergence.</p>
+      <label class="chk"><input type="checkbox" id="f-pre"> <span data-t="showPre">Also show the few entries that began before 23 July 1972 (context, outside the scope)</span></label></details>
+    <label class="chk"><input type="checkbox" id="f-first"> <span data-t="firstOnly">First reports only (reported here for the first time)</span></label>
+    <ul class="list" id="list"></ul>
+  </section>
+  <section class="pane" id="pane-entry" hidden></section>
+</aside>
+<div id="map" role="region" aria-label="Map of new land"></div>
+</div>
+</div>
+
+<style>
+.ent h2{font:700 22px/1.15 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:4px 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.b{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.b.first{background:#111;color:#fff;border-color:#111}
+.b.ret{background:#fdecea;color:#8a1c12;border-color:#f3b8b0}
+.facts{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}
+.facts th{text-align:left;font-weight:500;color:var(--mute);padding:4px 10px 4px 0;vertical-align:top;width:38%}
+.facts td{padding:4px 0;vertical-align:top}
+.ba{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 14px}
+.ba h3,.ent h3{font-size:15px;margin:0 0 8px}
+.ba .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ba select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--sea);background:var(--sea);color:#fff;cursor:pointer;text-decoration:none;font-weight:600;font-size:14px}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ent p{margin:6px 0;font-size:14px}
+.ent details{margin:8px 0;font-size:14px}
+.ent details summary{cursor:pointer;font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+</style>
+
+<style>
+.leaflet-container{font:inherit}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* Comparison of the images used for the check: the later image below, the earlier one clipped above it. */
+.cmp{position:relative;width:100%;aspect-ratio:1/1;background:#2b3640;border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cmp img.top{clip-path:inset(0 50% 0 0)}
+.cmp .line{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.cmp .knob{position:absolute;top:86%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:var(--sea);display:grid;place-items:center;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none}
+.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp .focus{display:none;position:absolute;inset:0;outline:3px solid var(--accent);outline-offset:-3px;pointer-events:none}
+.cmp input[type=range]:focus-visible~.focus{display:block}
+.cmp .tag{position:absolute;top:8px;background:rgba(11,74,111,.92);color:#fff;font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px;pointer-events:none}
+.cmp .tag.l{left:8px}.cmp .tag.r{right:8px}
+.cmp .ring{position:absolute;left:50%;top:50%;border:2px dashed #ff8c42;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.noring .ring{display:none}
+.cmp .sb{position:absolute;left:10px;bottom:10px;height:6px;border:2px solid #fff;border-top:0;pointer-events:none;filter:drop-shadow(0 0 1px #000)}
+.cmp .sbt{position:absolute;left:10px;bottom:18px;color:#fff;font-size:11px;font-weight:600;text-shadow:0 0 3px #000,0 0 2px #000;pointer-events:none}
+.caps{font-size:13px;margin:8px 0 4px}
+.caps p{margin:3px 0}
+.caps .d{font-weight:600}
+.ba .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#cmp-dialog{width:min(94vw,820px);max-width:94vw;padding:0}
+#cmp-dialog .in{padding:12px 14px}
+#cmp-dialog .cmp{max-width:min(76vh,100%);margin:0 auto}
+.notice{position:absolute;left:10px;bottom:24px;z-index:640;max-width:min(380px,calc(100% - 20px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:none}
+dialog{max-width:min(680px,94vw);border:1px solid var(--line);border-radius:12px;padding:0;background:var(--bg);color:var(--ink)}
+dialog .in{padding:18px 20px;max-height:80vh;overflow:auto}
+dialog h2{font:700 22px/1.2 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 8px}
+dialog p,dialog li{font-size:14px}
+#ee-dialog{
+  width:96vw;height:92vh;max-width:96vw;max-height:92vh;
+  padding:0;overflow:hidden;border-radius:12px
+}
+#ee-dialog::backdrop{background:rgba(4,12,20,.72)}
+.ee-shell{height:100%;display:flex;flex-direction:column;min-height:0}
+.ee-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg)
+}
+.ee-head strong{font-size:14px}
+.ee-actions{display:flex;gap:8px;align-items:center}
+#ee-frame{display:block;flex:1;width:100%;height:100%;min-height:0;border:0;background:#fff}
+.ee-help{margin:0;padding:5px 12px 8px;font-size:12px!important;color:var(--mute)}
+@media(max-width:760px){
+  #ee-dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0}
+  .ee-head{padding:6px 8px;flex-wrap:wrap}
+  .ee-head strong{font-size:12px}
+  .ee-head .btn{min-height:36px;padding:5px 8px;font-size:12px}
+}
+</style>
+<dialog id="about"><div class="in" id="about-in"></div></dialog>
+<dialog id="cmp-dialog" aria-label="Images used for the check"><div class="in" id="cmp-in"></div></dialog>
+<dialog id="ee-dialog" aria-label="Earth Engine comparison">
+  <div class="ee-shell">
+    <div class="ee-head">
+      <strong id="ee-title">Earth Engine comparison</strong>
+      <div class="ee-actions">
+        <a class="btn alt" id="ee-external" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        <button class="btn" id="ee-close" type="button">Close</button>
+      </div>
+    </div>
+    <iframe id="ee-frame" title="NewLand Earth Engine viewer" loading="lazy" allowfullscreen></iframe>
+    <p class="ee-help" id="ee-help">This is the Earth Engine viewer. If it does not display inside this window, use “Open in new tab”.</p>
+  </div>
+</dialog>
+
+<script src="vendor/leaflet-1.9.4/leaflet.js"></script>
+<script>
+{
+// Settings live in site_config.json (viewer, repository and DOI links, version): see docs/README_MAP.md.
+let VIEWER_URL = '', REPO_URL = '', DATA_DOI = '', VERSION = '';
+
+const GEN = {
+  glacier: {codes: ['G1', 'G2', 'G3', 'G4'], color: '#2f6db5', en: 'Glacier retreat', fr: 'Recul glaciaire'},
+  shelf: {codes: ['G5'], color: '#8fbbe6', en: 'Ice-shelf break-up', fr: 'Dislocation de plate-forme de glace'},
+  volcano: {codes: ['V'], color: '#c0392b', en: 'Volcanism', fr: 'Volcanisme'},
+  sediment: {codes: ['S'], color: '#b9863b', en: 'Sedimentation', fr: 'Sédimentation'},
+  lake: {codes: ['L'], color: '#3aa6a0', en: 'Lake or closed-sea level fall', fr: 'Baisse d’un lac ou d’une mer fermée'},
+  uplift: {codes: ['T', 'I'], color: '#7d5ba6', en: 'Tectonic or isostatic uplift', fr: 'Soulèvement tectonique ou isostatique'},
+  mud: {codes: ['M'], color: '#555555', en: 'Mud volcano', fr: 'Volcan de boue'}
+};
+const GCODE = {G1: 'marine-terminating glacier', G2: 'lake-terminating glacier', G3: 'land-terminating glacier', G4: 'nunatak', G5: 'ice-shelf break-up', V: 'volcanism', S: 'sedimentation', L: 'lake or closed-sea level fall', T: 'coseismic uplift', I: 'isostatic uplift', M: 'mud volcano'};
+const GCODE_FR = {G1: 'glacier marin', G2: 'glacier lacustre', G3: 'glacier terrestre', G4: 'nunatak', G5: 'plate-forme de glace', V: 'volcanisme', S: 'sédimentation', L: 'baisse d’un lac ou d’une mer fermée', T: 'soulèvement cosismique', I: 'soulèvement isostatique', M: 'volcan de boue'};
+const TYPES = {island: ['Island', 'Île'], attached_land: ['Attached land', 'Terre rattachée'], zone: ['Zone of diffuse gain', 'Zone de gain diffus']};
+const STATUS = {present: ['Present', 'Présente'], disappeared: ['Disappeared', 'Disparue'], destroyed: ['Destroyed', 'Détruite'], ongoing: ['Still forming', 'En formation'], unknown: ['Unknown', 'Inconnu'], retracted: ['Retracted', 'Retirée']};
+const EV = {A: ['A — checked on dated images by NewLand', 'A — vérifiée par NewLand sur images datées'], B: ['B — peer-reviewed source', 'B — source évaluée par les pairs'], C: ['C — naming authority, agency or press', 'C — autorité de toponymie, agence ou presse']};
+const T = {
+  en: {about: 'About', explore: 'Explore', entry: 'Entry', search: 'Search a name, region or ID (TN-0124)', origin: 'Origin', type: 'Type', status: 'Status at the latest observation', showRetracted: 'Show retracted entries', showPre: 'Also show the few entries that began before 23 July 1972 (context, outside the scope)', evidence: 'Evidence level', period: 'Period of emergence', from: 'From', to: 'To', periodNote: 'Latest possible year of emergence.', firstOnly: 'First reports only (reported here for the first time)', shown: n => `${n} entries shown`, pick: 'Select a point on the map or an entry in the list.', emerged: 'Emerged', statusL: 'Status', area: 'Area', region: 'Region', coords: 'Coordinates', ev: 'Evidence', novelty: 'Novelty', since: 'After 23 July 1972', yes: 'yes', no: 'not certain', first: 'First report (NewLand)', known: 'Already described', retracted: 'Retracted', ba: 'Before / after', baNote: 'Swipe between two Sentinel-2 cloudless mosaics on the map.', before: 'Before', after: 'After', swipe: 'Compare on the map', exitSwipe: 'Close the comparison', pre2016: 'Sentinel-2 mosaics start in 2016: for an earlier emergence, use the Landsat viewer (since 1972).', post2025: 'No yearly mosaic after this event yet: use Copernicus Browser for recent images.', viewer: 'Landsat & Sentinel-2 viewer (since 1972)', copernicus: 'Sentinel-2 images (Copernicus Browser)', gearth: 'Google Earth', osm: 'OpenStreetMap', images: 'Images checked', sources: 'Source', remarks: 'Remarks', prior: 'Search for prior mentions', version: 'Version', report: 'Report an error', link: 'Copy link', copied: 'Link copied', unnamed: 'Unnamed', precise: 'precision', km2: 'km²', noImg: 'no mosaic here', s2none: 'No Sentinel-2 cloudless mosaic covers this place in at least two years: use the Landsat and Sentinel-2 viewer.', s2gap: 'Years marked “no mosaic here” have a gap in the EOX mosaic at this place.', noTiles: 'Background tiles are not loading here: an outline map is shown. On the public site, the map and satellite layers load normally.', frNote: '', map: 'Map', sat: 'Satellite (Sentinel-2 cloudless 2025, gaps filled with 2021)', checkImgs: 'Images used for the check', images0: 'Dated images', slider: 'Drag to compare the two images', left: 'Left', right: 'Right', creditL: 'Landsat images courtesy of the U.S. Geological Survey', creditS: 'Contains modified Copernicus Sentinel data', chipHelp: 'The very scenes on which NewLand checked this entry, same frame and same colours, centred on the catalogue position (dashed circle). Grey: outside the scene.', slc: 'Diagonal stripes on Landsat 7 images after May 2003 come from a failure of the scan-line corrector.', close: 'Close', enlarge: 'Enlarge', ring: 'Show the position', scenes: 'Scene identifiers', noCheck: 'NewLand did not check this entry on dated images: its evidence is the source cited below (or the images were not conclusive). The Earth Engine viewer shows the least cloudy scenes of the years around the emergence.', eeExact: 'Zoom into these scenes (Earth Engine)', eeAuto: 'Dated Landsat and Sentinel-2 scenes (Earth Engine)'},
+  fr: {about: 'À propos', explore: 'Explorer', entry: 'Fiche', search: 'Chercher un nom, une région ou un identifiant (TN-0124)', origin: 'Origine', type: 'Type', status: 'État à la dernière observation', showRetracted: 'Afficher les entrées retirées', showPre: 'Afficher aussi les quelques entrées commencées avant le 23 juillet 1972 (contexte, hors du champ)', evidence: 'Niveau de preuve', period: 'Période d’apparition', from: 'De', to: 'À', periodNote: 'Dernière année possible d’apparition.', firstOnly: 'Premières mentions seulement (signalées ici pour la première fois)', shown: n => `${n} entrées affichées`, pick: 'Choisissez un point sur la carte ou une entrée de la liste.', emerged: 'Apparition', statusL: 'État', area: 'Surface', region: 'Région', coords: 'Coordonnées', ev: 'Preuve', novelty: 'Nouveauté', since: 'Après le 23 juillet 1972', yes: 'oui', no: 'pas certain', first: 'Première mention (NewLand)', known: 'Déjà décrite', retracted: 'Retirée', ba: 'Avant / après', baNote: 'Comparez deux mosaïques Sentinel-2 sans nuages sur la carte en glissant la barre.', before: 'Avant', after: 'Après', swipe: 'Comparer sur la carte', exitSwipe: 'Fermer la comparaison', pre2016: 'Les mosaïques Sentinel-2 commencent en 2016 : pour une apparition plus ancienne, utilisez la visionneuse Landsat (depuis 1972).', post2025: 'Pas encore de mosaïque annuelle après cet événement : utilisez Copernicus Browser pour les images récentes.', viewer: 'Visionneuse Landsat et Sentinel-2 (depuis 1972)', copernicus: 'Images Sentinel-2 (Copernicus Browser)', gearth: 'Google Earth', osm: 'OpenStreetMap', images: 'Images vérifiées', sources: 'Source', remarks: 'Remarques', prior: 'Recherche de mentions antérieures', version: 'Version', report: 'Signaler une erreur', link: 'Copier le lien', copied: 'Lien copié', unnamed: 'Sans nom', precise: 'précision', km2: 'km²', noImg: 'pas de mosaïque ici', s2none: 'Aucune mosaïque Sentinel-2 sans nuages ne couvre ce lieu pour au moins deux années : utilisez la visionneuse Landsat et Sentinel-2.', s2gap: 'Les années marquées « pas de mosaïque ici » ont une lacune de la mosaïque EOX à cet endroit.', noTiles: 'Les tuiles de fond ne se chargent pas ici : une carte des côtes est affichée. Sur le site public, la carte et les images satellite se chargent normalement.', map: 'Carte', sat: 'Satellite (Sentinel-2 sans nuages 2025, lacunes comblées par 2021)', checkImgs: 'Images ayant servi à la vérification', images0: 'Images datées', slider: 'Faites glisser pour comparer les deux images', left: 'Gauche', right: 'Droite', creditL: 'Images Landsat : U.S. Geological Survey', creditS: 'Contient des données Copernicus Sentinel modifiées', chipHelp: 'Les scènes mêmes sur lesquelles NewLand a vérifié cette entrée, même cadre et mêmes couleurs, centrées sur la position du catalogue (cercle en tirets). Gris : hors de la scène.', slc: 'Les bandes diagonales des images Landsat 7 postérieures à mai 2003 viennent d’une panne du correcteur de balayage.', close: 'Fermer', enlarge: 'Agrandir', ring: 'Afficher la position', scenes: 'Identifiants des scènes', noCheck: 'NewLand n’a pas vérifié cette entrée sur des images datées : sa preuve est la source citée plus bas (ou les images n’étaient pas concluantes). La visionneuse Earth Engine montre les scènes les moins nuageuses des années autour de l’apparition.', eeExact: 'Zoomer dans ces scènes (Earth Engine)', eeAuto: 'Scènes Landsat et Sentinel-2 datées (Earth Engine)'}
+};
+let lang = 'en';
+try { if ((localStorage.getItem('nl-lang') || (navigator.language || '').slice(0, 2)) === 'fr') lang = 'fr'; } catch (e) {}
+const t = k => T[lang][k];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const groupOf = g => Object.keys(GEN).find(k => GEN[k].codes.includes(g)) || 'glacier';
+const latest = p => p.year_max ?? p.year_min;
+const yrs = p => p.year_min == null && p.year_max == null ? '?' : (p.year_min != null && p.year_max != null && p.year_min !== p.year_max ? `${p.year_min}–${p.year_max}` : `${p.year_max ?? p.year_min}`);
+const isFirst = p => p.status !== 'retracted' && (p.novelty === 'first_report' || p.novelty === 'first_scientific_report');
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+
+// ---- map ----
+const map = L.map('map', {worldCopyJump: true, zoomControl: true, preferCanvas: false}).setView([35, -15], 2);
+map.createPane('land'); map.getPane('land').style.zIndex = 150;
+const s2url = y => `https://tiles.maps.eox.at/wmts/1.0.0/${y === 2016 ? 's2cloudless' : 's2cloudless-' + y}_3857/default/g/{z}/{y}/{x}.jpg`;
+// Base satellite layer: the EOX 2025 mosaic laid over the 2021 one, which fills the places where 2025 has gaps.
+const satAttr = 'Sentinel-2 cloudless – <a href="https://s2maps.eu">s2maps.eu</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2021 and 2025; CC BY-NC-SA 4.0)';
+const satLayers = [2021, 2025].map((y, i) => L.tileLayer(s2url(y), {maxNativeZoom: 14, maxZoom: 17, zIndex: i + 1, attribution: satAttr}));
+const sat = L.layerGroup(satLayers);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+const bases = {}; bases[t('map')] = osm; bases[t('sat')] = sat;
+sat.addTo(map);
+L.control.layers(bases, null, {position: 'topright'}).addTo(map);
+L.control.scale({imperial: false}).addTo(map);
+let tileFail = 0, tileOk = 0, landShown = false;
+const notice = L.DomUtil.create('div', 'notice', map.getContainer());
+function showLand() {   // coastline outline, drawn only where the background tiles cannot be loaded
+  if (landShown) return; landShown = true;
+  fetch('land.json').then(r => r.ok ? r.json() : null).then(g => { if (g) L.geoJSON(g, {pane: 'land', interactive: false, style: {color: '#8aa1b1', weight: .6, fillColor: '#eef1ec', fillOpacity: 1}}).addTo(map); }).catch(() => {});
+}
+[osm, ...satLayers].forEach(l => { l.on('tileerror', () => { tileFail++; if (tileFail > 6 && !tileOk) { notice.textContent = t('noTiles'); notice.style.display = 'block'; showLand(); } }); l.on('tileload', () => { tileOk++; notice.style.display = 'none'; }); });
+
+let ALL = [], layer = null, markers = {}, selected = null;
+const F = {q: '', gen: new Set(Object.keys(GEN)), type: new Set(Object.keys(TYPES)), status: new Set(['present', 'disappeared', 'destroyed', 'ongoing', 'unknown']), ev: new Set(['A', 'B', 'C']), retracted: false, pre: false, first: false, y0: 1972, y1: 2026};
+
+function style(p) {
+  const ret = p.status === 'retracted';
+  return {radius: p.entity_type === 'zone' ? 7 : 6, color: isFirst(p) ? '#000' : (ret ? '#777' : '#fff'), weight: isFirst(p) ? 2.2 : 1, dashArray: ret ? '2 2' : null,
+    fillColor: ret ? '#bbb' : GEN[groupOf(p.genesis)].color, fillOpacity: p.entity_type === 'zone' ? .45 : .92};
+}
+function visible(p) {
+  if (p.status === 'retracted') { if (!F.retracted) return false; }
+  else if (!F.status.has(p.status)) return false;
+  if (!F.gen.has(groupOf(p.genesis)) || !F.type.has(p.entity_type) || !F.ev.has(p.evidence_level)) return false;
+  if (F.first && !isFirst(p)) return false;
+  if (p.since_1972 === false) { if (!F.pre) return false; }   // context entries: shown on request, whatever the period
+  else { const y = latest(p); if (y != null && (y < F.y0 || y > F.y1)) return false; }
+  if (F.q) { const hay = fold([p.persistent_id, p.name, p.region, p.source_id].join(' ')); if (!F.q.split(/\s+/).every(w => hay.includes(w))) return false; }
+  return true;
+}
+function render() {
+  if (layer) layer.remove();
+  markers = {};
+  const shown = ALL.filter(f => visible(f.properties));
+  layer = L.featureGroup(shown.map(f => {
+    const p = f.properties, m = L.circleMarker([f.geometry.coordinates[1], f.geometry.coordinates[0]], style(p));
+    m.bindTooltip(`${esc(p.persistent_id)} · ${esc(p.name || t('unnamed'))} (${esc(yrs(p))})`);
+    m.on('click', () => select(p.persistent_id, false));
+    markers[p.persistent_id] = m; return m;
+  })).addTo(map);
+  document.getElementById('count').textContent = T[lang].shown(shown.length);
+  const list = document.getElementById('list');
+  list.innerHTML = shown.slice().sort((a, b) => (latest(b.properties) ?? 0) - (latest(a.properties) ?? 0) || a.properties.persistent_id.localeCompare(b.properties.persistent_id)).map(f => {
+    const p = f.properties;
+    return `<li tabindex="0" data-id="${esc(p.persistent_id)}"><span class="dot" style="background:${GEN[groupOf(p.genesis)].color}"></span><span class="nm">${esc(p.name || t('unnamed'))} <span class="id">${esc(p.persistent_id)}</span></span><span class="yr">${esc(yrs(p))}</span></li>`;
+  }).join('');
+  if (selected && markers[selected]) { markers[selected].setStyle({weight: 4, color: '#e4572e'}).bringToFront(); }
+}
+function filters() {
+  const cnt = k => ALL.filter(f => groupOf(f.properties.genesis) === k && f.properties.status !== 'retracted').length;
+  document.getElementById('f-gen').innerHTML = Object.entries(GEN).map(([k, g]) => `<label class="chk"><input type="checkbox" data-f="gen" value="${k}" ${F.gen.has(k) ? 'checked' : ''}><span class="dot" style="background:${g.color}"></span>${esc(g[lang])}<span class="n">${cnt(k)}</span></label>`).join('');
+  document.getElementById('f-type').innerHTML = Object.entries(TYPES).map(([k, v]) => `<label class="chk"><input type="checkbox" data-f="type" value="${k}" ${F.type.has(k) ? 'checked' : ''}>${esc(v[lang === 'fr' ? 1 : 0])}</label>`).join('');
+  document.getElementById('f-status').innerHTML = ['present', 'disappeared', 'destroyed', 'ongoing', 'unknown'].map(k => `<label class="chk"><input type="checkbox" data-f="status" value="${k}" ${F.status.has(k) ? 'checked' : ''}>${esc(STATUS[k][lang === 'fr' ? 1 : 0])}</label>`).join('');
+  document.getElementById('f-ev').innerHTML = Object.entries(EV).map(([k, v]) => `<label class="chk"><input type="checkbox" data-f="ev" value="${k}" ${F.ev.has(k) ? 'checked' : ''}>${esc(v[lang === 'fr' ? 1 : 0])}</label>`).join('');
+}
+
+
+// ---- entry panel ----
+function zoomFor(p) { const a = p.area_km2 || 0; return p.entity_type === 'zone' ? 9 : a > 500 ? 8 : a > 20 ? 10 : a > 2 ? 12 : 14; }
+// ---- images used for the check (docs/chips, written by tools/make_chips.py from data/confirming_images.csv) ----
+let CHIPS = {};
+const ST = {under_ice: ['under the glacier ice', 'sous la glace du glacier'], in_contact: ['in contact with the ice', 'au contact de la glace'],
+  island: ['surrounded by water', 'entourée d’eau'], absent: ['no land yet', 'pas encore de terre'], present: ['land present', 'terre présente'],
+  new_coast: ['new land along the coast', 'terre nouvelle le long de la côte'], nearly_isolated: ['almost isolated', 'presque isolée'], nearly_gone: ['almost gone', 'presque disparue']};
+const fmtDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+function scaleBar(side) { const L0 = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10].filter(v => v <= side * 0.3).pop() || 0.1; return {pct: L0 / side * 100, txt: L0 < 1 ? Math.round(L0 * 1000) + ' m' : String(L0).replace('.', lang === 'fr' ? ',' : '.') + ' km'}; }
+function ringPct(p, side) { const a = p.area_km2, d = a ? 2 * Math.sqrt(a / Math.PI) * 1.5 : 0.45; return Math.min(60, Math.max(9, d / side * 100)); }
+function imgAlt(i) { return `${i.sensor}, ${fmtDate(i.date)}`; }
+function cmpHTML(p, imgs) {
+  const a = imgs[0], b = imgs[imgs.length - 1], side = a.side_km, sb = scaleBar(side), rg = ringPct(p, side);
+  const common = `<div class="ring" style="width:${rg}%;height:${rg}%"></div><div class="sb" style="width:${sb.pct}%"></div><span class="sbt">${esc(sb.txt)}</span>`;
+  if (imgs.length === 1) return `<div class="cmp"><img src="chips/${esc(a.file)}" alt="${esc(imgAlt(a))}"><span class="tag l">${esc(a.date.slice(0, 4))}</span>${common}</div>`;
+  return `<div class="cmp"><img src="chips/${esc(b.file)}" alt="${esc(imgAlt(b))}"><img class="top" src="chips/${esc(a.file)}" alt="${esc(imgAlt(a))}"><div class="line"></div><div class="knob">⇆</div>
+    <span class="tag l">${esc(a.date.slice(0, 4))}</span><span class="tag r">${esc(b.date.slice(0, 4))}</span>${common}
+    <input type="range" min="0" max="100" value="50" aria-label="${esc(t('slider'))}"><div class="focus"></div></div>`;
+}
+function wireCmp(root) {
+  root.querySelectorAll('.cmp input[type=range]').forEach(r => {
+    const c = r.closest('.cmp'), set = () => { const v = r.value; c.querySelector('img.top').style.clipPath = `inset(0 ${100 - v}% 0 0)`; c.querySelector('.line').style.left = v + '%'; c.querySelector('.knob').style.left = v + '%'; };
+    r.addEventListener('input', set); set();
+  });
+}
+function capsHTML(imgs) {
+  const fr = lang === 'fr', side = ['before', 'after'];
+  const caps = imgs.map((i, k) => `<p>${imgs.length > 1 ? `<b>${esc(k ? t('right') : t('left'))}</b> · ` : ''}<span class="d">${esc(fmtDate(i.date))}</span> · ${esc(i.sensor)} · ${esc(ST[i.state] ? ST[i.state][fr ? 1 : 0] : i.state)}${i.note ? `<br><span class="note">${esc(i.note)}</span>` : ''}</p>`).join('');
+  const s2 = [...new Set(imgs.filter(i => /Sentinel/.test(i.sensor)).map(i => i.date.slice(0, 4)))], ls = imgs.some(i => /Landsat/.test(i.sensor));
+  const credit = [ls ? t('creditL') : '', s2.length ? t('creditS') + ' ' + s2.join(', ') : ''].filter(Boolean).join(' · ');
+  const slc = imgs.some(i => /ETM\+/.test(i.sensor) && i.date >= '2003-06-01');
+  return `<div class="caps">${caps}<p class="note">${esc(t('chipHelp'))}${slc ? ' ' + esc(t('slc')) : ''}</p><p class="note">${esc(credit)}</p></div>`;
+}
+function openCmp(p, imgs) {
+  const box = document.getElementById('cmp-in');
+  box.innerHTML = `<h2>${esc(p.persistent_id)} · ${esc(p.name || t('unnamed'))}</h2>${cmpHTML(p, imgs)}${capsHTML(imgs)}<p><button class="btn" id="cmp-close" type="button">${esc(t('close'))}</button></p>`;
+  wireCmp(box);
+  const dlg = document.getElementById('cmp-dialog'); dlg.showModal();
+  document.getElementById('cmp-close').addEventListener('click', () => dlg.close());
+}
+function copernicus(p, lat, lon) {
+  const y = Math.max(2016, Math.min(new Date().getFullYear(), (p.year_max ?? p.year_min ?? 2024) + 1));
+  const south = lat < 0, from = south ? `${y}-12-01` : `${y}-06-01`, to = south ? `${y + 1}-03-31` : `${y}-09-30`;
+  return `https://browser.dataspace.copernicus.eu/?zoom=13&lat=${lat.toFixed(5)}&lng=${lon.toFixed(5)}&themeId=DEFAULT-THEME&datasetId=S2_L2A_CDAS&fromTime=${from}T00%3A00%3A00.000Z&toTime=${to}T23%3A59%3A59.999Z&layerId=1_TRUE_COLOR`;
+}
+function select(id, fly = true) {
+  const f = ALL.find(x => x.properties.persistent_id === id); if (!f) return;
+  const p = f.properties, lat = f.geometry.coordinates[1], lon = f.geometry.coordinates[0];
+  selected = id; render();
+  try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; }
+  if (fly) map.flyTo([lat, lon], zoomFor(p), {duration: .8});
+  else map.panTo([lat, lon]);
+  const g = GEN[groupOf(p.genesis)], fr = lang === 'fr', imgs = CHIPS[id] || [];
+  const st = p.status === 'retracted' ? STATUS.retracted : (STATUS[p.status] || [p.status, p.status]);
+  const area = p.area_km2 != null ? `${p.area_km2.toLocaleString(fr ? 'fr-FR' : 'en-GB')} ${t('km2')}` : '—';
+  const url = safeUrl(p.url);
+  const pane = document.getElementById('pane-entry');
+  pane.innerHTML = `<div class="ent">
+    <div class="muted">${esc(id)}${p.source_id && p.source_id !== id ? ' · ' + esc(p.source_id) : ''}</div>
+    <h2>${esc(p.name || t('unnamed'))}</h2>
+    <div class="badges"><span class="b"><span class="dot" style="background:${g.color}"></span>${esc(g[lang])}</span>
+      <span class="b">${esc((TYPES[p.entity_type] || [p.entity_type, p.entity_type])[fr ? 1 : 0])}</span>
+      ${isFirst(p) ? `<span class="b first">${esc(t('first'))}</span>` : ''}${p.status === 'retracted' ? `<span class="b ret">${esc(t('retracted'))}</span>` : ''}</div>
+    <div class="ba"><h3>${esc(t(imgs.length ? 'checkImgs' : 'images0'))}</h3>
+      ${imgs.length ? `${cmpHTML(p, imgs)}${capsHTML(imgs)}
+      <div class="tools"><button class="btn" id="cmp-big" type="button">${esc(t('enlarge'))}</button>
+        <label class="chk"><input type="checkbox" id="ring-on" checked> ${esc(t('ring'))}</label></div>
+      <details><summary>${esc(t('scenes'))}</summary><p>${imgs.map(i => `${esc(fmtDate(i.date))} : ${i.scenes.map(esc).join(', ')}`).join('<br>')}</p></details>`
+      : `<p class="note">${esc(t('noCheck'))}</p>`}
+      <div class="links">${VIEWER_URL ? `<button class="btn${imgs.length ? ' alt' : ''}" id="ee-open" type="button">${esc(t(imgs.length ? 'eeExact' : 'eeAuto'))}</button>` : ''}<a class="btn alt" href="${copernicus(p, lat, lon)}" target="_blank" rel="noopener">${esc(t('copernicus'))}</a>
+        <a class="btn alt" href="https://earth.google.com/web/@${lat},${lon},0a,3000d,35y,0h,0t,0r" target="_blank" rel="noopener">${esc(t('gearth'))}</a>
+        <a class="btn alt" href="https://www.openstreetmap.org/#map=14/${lat.toFixed(5)}/${lon.toFixed(5)}" target="_blank" rel="noopener">${esc(t('osm'))}</a></div>
+    </div>
+    <table class="facts">
+      <tr><th>${esc(t('emerged'))}</th><td>${esc(yrs(p))} <span class="muted">(${esc((fr ? GCODE_FR : GCODE)[p.genesis] || p.genesis)})</span></td></tr>
+      <tr><th>${esc(t('statusL'))}</th><td>${esc(st[fr ? 1 : 0])}${p.status_note ? ' — ' + esc(p.status_note) : ''}</td></tr>
+      <tr><th>${esc(t('area'))}</th><td>${esc(area)}</td></tr>
+      <tr><th>${esc(t('region'))}</th><td>${esc(p.region)}</td></tr>
+      <tr><th>${esc(t('coords'))}</th><td>${lat.toFixed(5)}, ${lon.toFixed(5)} <span class="muted">(${esc(t('precise'))}: ${esc(p.coord_precision || '?')})</span></td></tr>
+      <tr><th>${esc(t('ev'))}</th><td>${esc((EV[p.evidence_level] || [p.evidence_level, p.evidence_level])[fr ? 1 : 0])}</td></tr>
+      <tr><th>${esc(t('novelty'))}</th><td>${esc(p.status === 'retracted' ? t('retracted') : isFirst(p) ? t('first') : t('known'))}</td></tr>
+      <tr><th>${esc(t('since'))}</th><td>${esc(p.since_1972 ? t('yes') : t('no'))}</td></tr>
+    </table>
+    ${p.image_check ? `<h3>${esc(t('images'))}</h3><p>${esc(p.image_check)}</p>` : ''}
+    <h3>${esc(t('sources'))}</h3><p>${esc(p.source || '—')}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">↗</a>` : ''}</p>
+    ${p.remarks ? `<h3>${esc(t('remarks'))}</h3><p>${esc(p.remarks)}</p>` : ''}
+    ${p.prior_mentions_checked ? `<details><summary>${esc(t('prior'))}</summary><p>${esc(p.prior_mentions_checked)}</p></details>` : ''}
+    <p class="note">${esc(t('version'))}: ${esc(p.added_in || '?')}${p.changed_in ? ' → ' + esc(p.changed_in) : ''}</p>
+    <div class="links"><button class="btn alt" id="copy">${esc(t('link'))}</button>${REPO_URL ? `<a class="btn alt" href="${esc(REPO_URL)}/issues/new/choose" target="_blank" rel="noopener">${esc(t('report'))}</a>` : ''}</div>
+  </div>`;
+  if (imgs.length) {
+    wireCmp(pane);
+    document.getElementById('cmp-big').addEventListener('click', () => openCmp(p, imgs));
+    document.getElementById('ring-on').addEventListener('change', e => { document.body.classList.toggle('noring', !e.target.checked); });
+    document.body.classList.remove('noring');
+  }
+  const eeOpen = document.getElementById('ee-open');
+  if (eeOpen) eeOpen.addEventListener('click', () => openEarthEngine(id));
+  document.getElementById('copy').addEventListener('click', ev => { navigator.clipboard.writeText(location.href.split('#')[0] + '#' + id).then(() => ev.target.textContent = t('copied')).catch(() => {}); });
+  showTab('entry');
+}
+// ---- embedded Earth Engine viewer ----
+const eeDialog = document.getElementById('ee-dialog');
+const eeFrame = document.getElementById('ee-frame');
+const eeExternal = document.getElementById('ee-external');
+function openEarthEngine(id) {
+  if (!VIEWER_URL) return;
+  const url = VIEWER_URL.replace(/\/+$/, '') + '#id=' + encodeURIComponent(id);
+  eeFrame.src = url;
+  eeExternal.href = url;
+  document.getElementById('ee-title').textContent =
+    (lang === 'fr' ? 'Comparaison Earth Engine — ' : 'Earth Engine comparison — ') + id;
+  document.getElementById('ee-help').textContent = lang === 'fr'
+    ? 'Cette fenêtre affiche la visionneuse Earth Engine. Si elle reste vide, utilisez « Ouvrir dans un nouvel onglet ».'
+    : 'This window displays the Earth Engine viewer. If it stays blank, use “Open in new tab”.';
+  eeDialog.showModal();
+}
+document.getElementById('ee-close').addEventListener('click', () => eeDialog.close());
+eeDialog.addEventListener('close', () => { eeFrame.src = 'about:blank'; });
+
+// ---- tabs ----
+function showTab(which) {
+  document.getElementById('tab-explore').setAttribute('aria-selected', which === 'explore');
+  document.getElementById('tab-entry').setAttribute('aria-selected', which === 'entry');
+  document.getElementById('pane-explore').hidden = which !== 'explore';
+  document.getElementById('pane-entry').hidden = which !== 'entry';
+}
+
+// ---- about ----
+function about() {
+  const fr = lang === 'fr';
+  document.getElementById('about-in').innerHTML = fr ? `<h2>NewLand</h2>
+    <p>Base ouverte des terres apparues naturellement depuis le lancement de Landsat 1 (23 juillet 1972) : îles nées ou révélées, terres rattachées (deltas de lave, tombolos, côtes soulevées) et zones de gain diffus. Version ${esc(VERSION)}.</p>
+    <p>Chaque entrée a un identifiant permanent (TN-0001…), un intervalle d'apparition, un état, ses sources et un niveau de preuve : A (vérifiée par NewLand sur images datées), B (source évaluée par les pairs), C (autorité de toponymie, agence ou presse). Les champs descriptifs sont en français. Les entrées retirées et les quelques entrées de contexte antérieures au 23 juillet 1972 sont masquées par défaut (voir les filtres).</p>
+    <p>Avant / après : pour les ${Object.keys(CHIPS).length} entrées vérifiées sur images datées, la fiche montre les scènes Landsat (depuis 1972) et Sentinel-2 mêmes qui ont servi à la vérification, avec leur date, leur capteur et leurs identifiants ; la visionneuse Earth Engine ouvre ces mêmes scènes en pleine résolution. Pour les autres entrées, elle montre les scènes les moins nuageuses des années autour de l'apparition.</p>
+    <p>Citer : Attali, Clément 2026, NewLand: a curated data set of new land since 1972, version 0.12.0. ${DATA_DOI ? `<a href="${esc(DATA_DOI)}">${esc(DATA_DOI)}</a>` : 'DOI Zenodo à venir.'} Données sous licence CC BY 4.0 : <a href="catalogue.geojson">catalogue.geojson</a>.</p>
+    <p>Crédits : © contributeurs OpenStreetMap ; fond satellite Sentinel-2 cloudless par EOX IT Services GmbH (données Copernicus Sentinel modifiées, 2021 et 2025, CC BY-NC-SA 4.0) ; images de vérification : Landsat (U.S. Geological Survey) et Sentinel-2 (données Copernicus Sentinel modifiées), calculées avec Google Earth Engine ; contours côtiers GSHHG (Wessel et Smith, LGPL) ; Leaflet. Ce site ne dépose aucun cookie et ne mesure pas l'audience ; les images de la carte viennent des serveurs d'OpenStreetMap et d'EOX.</p>
+    ${REPO_URL ? `<p>Signaler une terre nouvelle ou une erreur : <a href="${esc(REPO_URL)}/issues/new/choose">formulaires du dépôt</a>.</p>` : ''}
+    <p><button class="btn" id="about-close">Fermer</button></p>` : `<h2>NewLand</h2>
+    <p>An open data set of land that appeared naturally since Landsat 1 began observing on 23 July 1972: islands born or revealed, attached land (lava deltas, tombolos, uplifted coasts) and zones of diffuse gain. Version ${esc(VERSION)}.</p>
+    <p>Each entry has a persistent identifier (TN-0001…), an emergence interval, a status, its sources and an evidence level: A (checked by NewLand on dated images), B (peer-reviewed source), C (naming authority, agency or press). Descriptive fields are in French, as in the catalogue. Retracted entries and the few context entries before 23 July 1972 are hidden by default (see the filters).</p>
+    <p>Before / after: for the ${Object.keys(CHIPS).length} entries checked on dated images, the entry sheet shows the very Landsat (since 1972) and Sentinel-2 scenes used for the check, with their date, sensor and identifiers; the Earth Engine viewer opens the same scenes at full resolution. For the other entries it shows the least cloudy scenes of the years around the emergence.</p>
+    <p>Cite: Attali, Clément 2026, NewLand: a curated data set of new land since 1972, version 0.12.0. ${DATA_DOI ? `<a href="${esc(DATA_DOI)}">${esc(DATA_DOI)}</a>` : 'Zenodo DOI to come.'} Data under CC BY 4.0: <a href="catalogue.geojson">catalogue.geojson</a>.</p>
+    <p>Credits: © OpenStreetMap contributors; satellite background Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data, 2021 and 2025, CC BY-NC-SA 4.0); check images: Landsat (U.S. Geological Survey) and Sentinel-2 (contains modified Copernicus Sentinel data), rendered with Google Earth Engine; GSHHG coastlines (Wessel and Smith, LGPL); Leaflet. This site sets no cookies and collects no statistics; map images come from the OpenStreetMap and EOX servers.</p>
+    ${REPO_URL ? `<p>Report a new land or an error: <a href="${esc(REPO_URL)}/issues/new/choose">repository forms</a>.</p>` : ''}
+    <p><button class="btn" id="about-close">Close</button></p>`;
+  const dlg = document.getElementById('about'); dlg.showModal();
+  document.getElementById('about-close').addEventListener('click', () => dlg.close());
+}
+
+// ---- language and events ----
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
+  document.getElementById('tagline').textContent = lang === 'fr' ? 'Îles et autres terres apparues naturellement depuis 1972 : dates, preuves, sources et images satellite avant / après.' : 'Islands and other land that appeared naturally since 1972: dates, evidence, sources and before/after satellite images.';
+  document.getElementById('lang-en').setAttribute('aria-pressed', lang === 'en'); document.getElementById('lang-fr').setAttribute('aria-pressed', lang === 'fr');
+  filters(); render(); if (selected) select(selected, false); else showTab('explore');
+}
+document.getElementById('lang-en').addEventListener('click', () => { lang = 'en'; try { localStorage.setItem('nl-lang', 'en'); } catch (e) {} applyLang(); });
+document.getElementById('lang-fr').addEventListener('click', () => { lang = 'fr'; try { localStorage.setItem('nl-lang', 'fr'); } catch (e) {} applyLang(); });
+document.getElementById('about-btn').addEventListener('click', about);
+document.getElementById('tab-explore').addEventListener('click', () => showTab('explore'));
+document.getElementById('tab-entry').addEventListener('click', () => { if (selected) showTab('entry'); else { document.getElementById('pane-entry').innerHTML = `<p class="muted">${esc(t('pick'))}</p>`; showTab('entry'); } });
+document.getElementById('q').addEventListener('input', e => { F.q = fold(e.target.value.trim()); render(); });
+document.getElementById('pane-explore').addEventListener('change', e => {
+  const i = e.target;
+  if (i.dataset.f) { const s = F[i.dataset.f]; i.checked ? s.add(i.value) : s.delete(i.value); }
+  if (i.id === 'f-retracted') F.retracted = i.checked;
+  if (i.id === 'f-pre') F.pre = i.checked;
+  if (i.id === 'f-first') F.first = i.checked;
+  render();
+});
+['y0', 'y1'].forEach(k => document.getElementById(k).addEventListener('input', e => {
+  F[k] = +e.target.value; if (F.y0 > F.y1) { if (k === 'y0') F.y1 = F.y0; else F.y0 = F.y1; document.getElementById('y0').value = F.y0; document.getElementById('y1').value = F.y1; }
+  document.getElementById('y0o').textContent = F.y0; document.getElementById('y1o').textContent = F.y1; render();
+}));
+document.getElementById('y0o').textContent = F.y0; document.getElementById('y1o').textContent = F.y1;
+const pickFromList = e => { const li = e.target.closest('li[data-id]'); if (li) select(li.dataset.id); };
+document.getElementById('list').addEventListener('click', pickFromList);
+document.getElementById('list').addEventListener('keydown', e => { if (e.key === 'Enter') pickFromList(e); });
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (/^TN-\d{4}$/.test(id) && id !== selected) select(id); });
+
+const cfg = fetch('site_config.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const chipsIdx = fetch('chips/index.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+Promise.all([fetch('catalogue.geojson').then(r => r.json()), cfg, chipsIdx]).then(([g, c, ch]) => {
+  CHIPS = ch || {};
+  VIEWER_URL = safeUrl(c.viewer_url); REPO_URL = safeUrl(c.repo_url); DATA_DOI = safeUrl(c.data_doi); VERSION = c.version || '';
+  ALL = g.features;
+  applyLang();
+  const id = location.hash.slice(1);
+  if (/^TN-\d{4}$/.test(id)) select(id);
+}).catch(() => { document.getElementById('count').textContent = 'catalogue.geojson could not be loaded.'; });
+}
+</script>
+</body>
+</html>
