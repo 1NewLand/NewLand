@@ -1,0 +1,23 @@
+name: Correct an entry
+description: Report an error (position, date, origin, status) or show that an entry is false
+title: "[correction] TN-"
+labels: ["correction"]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Persistent identifier (TN-xxxx)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what it should be
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (source, DOI, or dated images)
+    validations:
+      required: true

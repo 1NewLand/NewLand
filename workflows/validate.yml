@@ -1,0 +1,19 @@
+name: validate
+
+# Runs on every push and pull request: the catalogue must match its schema and the derived files must be up to date.
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate the catalogue against schema/catalogue.schema.json
+        run: python tools/validate.py
+      - name: Check that catalogue.geojson and datapackage.json are up to date
+        run: python tools/build.py --check

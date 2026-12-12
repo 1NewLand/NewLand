@@ -1,0 +1,58 @@
+name: Report new land
+description: Propose a natural land (island, delta, uplifted coast, lava delta…) that appeared after 23 July 1972
+title: "[new land] "
+labels: ["new-land", "to-verify"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. An entry is added only after it has been checked on dated satellite images (see MAINTENANCE.md).
+        Natural land only: reclaimed land and artificial islands are out of scope.
+  - type: input
+    id: location
+    attributes:
+      label: Location (latitude, longitude in decimal degrees)
+      placeholder: "75.123, -58.456"
+    validations:
+      required: true
+  - type: dropdown
+    id: genesis
+    attributes:
+      label: Origin
+      options:
+        - G1 retreat of a marine-terminating glacier
+        - G2 retreat of a lake-terminating glacier
+        - G3 retreat of a land-terminating glacier
+        - G4 nunatak
+        - G5 ice-shelf collapse
+        - V volcanism
+        - S sedimentation (delta, bar, accretion)
+        - L fall of a lake or closed-sea level
+        - T coseismic uplift
+        - I isostatic uplift
+        - M mud volcano
+        - unknown
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: When did it appear? (year or interval, with the images or source that bracket it)
+      placeholder: "between 2016 (attached) and 2019 (separated)"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Publication (DOI), agency report, or dated satellite images (sensor, date, scene ID)
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Approximate area (km²), if known
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

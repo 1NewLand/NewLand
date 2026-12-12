@@ -1,0 +1,33 @@
+name: release
+
+# When a release is published on GitHub, attach a zip of the data and the documentation.
+# With the Zenodo GitHub integration switched on (zenodo.org > GitHub > enable this repository),
+# Zenodo archives the release and gives it its own DOI under the project's concept DOI.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/validate.py
+      - run: python tools/build.py --check
+      - name: Build the data archive
+        run: |
+          name="newland-${GITHUB_REF_NAME}"
+          mkdir -p "dist/$name"
+          cp -r data schema protocol pipeline tools validation test_v06 datapackage.json README.md CHANGELOG.md CITATION.cff MAINTENANCE.md LICENSE LICENSE-DATA DATA_DICTIONARY.md "dist/$name/"
+          (cd dist && zip -r "$name.zip" "$name")
+          (cd dist && sha256sum "$name.zip" > "$name.zip.sha256")
+      - name: Attach the archive to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 --clobber

@@ -1,0 +1,5 @@
+2575b10462d597bbd5a590d0984aee39db8445e9b0dd21f1f202cb6d751b1017  preregistration/PROTOCOLE_v0.6_avant_calcul_2026-11-08.md
+2026-11-08T21:17:34Z
+5ab0db836c8dbde08b2c3a3aebf3cb3f7a8208acfe412faea7f48c8bac81aaf5  preregistration/PROTOCOLE_v0.6.1_amendement_2026-11-09.md
+2026-11-09T07:06:09Z
+2d7e14fc4df1c4bd697381eeed2b53abd4b30c046b901439872b042bb2e0749f  PROTOCOLE.md

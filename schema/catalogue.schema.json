@@ -1,0 +1,283 @@
+{
+  "$comment": "Frictionless Table Schema for data/catalogue.csv. tools/validate.py enforces it without external dependencies. Free-text fields may be in French.",
+  "primaryKey": "persistent_id",
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "persistent_id",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "unique": true,
+        "pattern": "^TN-[0-9]{4}$"
+      },
+      "description": "Persistent identifier, never reused or deleted"
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "description": "Identifier in the source list or in earlier versions"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Name, if any"
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "constraints": {
+        "required": true
+      },
+      "description": "Region (French)"
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "constraints": {
+        "required": true,
+        "minimum": -90,
+        "maximum": 90
+      },
+      "description": "Latitude, WGS 84"
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "constraints": {
+        "required": true,
+        "minimum": -180,
+        "maximum": 180
+      },
+      "description": "Longitude, WGS 84"
+    },
+    {
+      "name": "coord_precision",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "source_centroid",
+          "approximate",
+          "zone",
+          "exact"
+        ]
+      },
+      "description": "How the coordinates were obtained"
+    },
+    {
+      "name": "coord_uncertainty_km",
+      "type": "number",
+      "constraints": {
+        "minimum": 0
+      },
+      "description": "Stated uncertainty of the coordinates, if known"
+    },
+    {
+      "name": "genesis",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "V",
+          "S",
+          "L",
+          "T",
+          "I",
+          "M"
+        ]
+      },
+      "description": "G1 marine glacier retreat, G2 lake glacier retreat, G3 land glacier retreat, G4 nunatak, G5 ice-shelf collapse, V volcanism, S sedimentation, L lake or closed-sea level fall, T coseismic uplift, I isostatic uplift, M mud volcano"
+    },
+    {
+      "name": "entity_type",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "island",
+          "attached_land",
+          "zone"
+        ]
+      },
+      "description": "island, land attached to pre-existing land, or zone without outline"
+    },
+    {
+      "name": "year_min",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1900,
+        "maximum": 2100
+      },
+      "description": "Earliest year of emergence or separation (empty if only bounded above)"
+    },
+    {
+      "name": "year_max",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1900,
+        "maximum": 2100
+      },
+      "description": "Latest year of emergence or separation"
+    },
+    {
+      "name": "since_1972",
+      "type": "boolean",
+      "constraints": {
+        "required": true
+      },
+      "description": "Appeared after 23 July 1972 (Landsat 1)"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "present",
+          "disappeared",
+          "destroyed",
+          "ongoing",
+          "retracted",
+          "unknown"
+        ]
+      },
+      "description": "Current state; retracted = shown to be false, kept for the record"
+    },
+    {
+      "name": "status_note",
+      "type": "string",
+      "description": "Status as written in the source or check (French)"
+    },
+    {
+      "name": "last_seen_year",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1972,
+        "maximum": 2100
+      },
+      "description": "Last year the state was checked or reported"
+    },
+    {
+      "name": "area_km2",
+      "type": "number",
+      "constraints": {
+        "minimum": 0
+      },
+      "description": "Published or measured area"
+    },
+    {
+      "name": "evidence_level",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "description": "A verified on dated images by this project; B peer-reviewed source with dates; C agency report, press or approximate source"
+    },
+    {
+      "name": "image_check",
+      "type": "string",
+      "description": "What was seen on dated images (French)"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Bibliographic source"
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "constraints": {
+        "pattern": "^(https?://|doi:).+"
+      },
+      "description": "Link, DOI preferred"
+    },
+    {
+      "name": "existence",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "published",
+          "first_described_here"
+        ]
+      },
+      "description": "Published before this project, or first described by it"
+    },
+    {
+      "name": "contribution_this_work",
+      "type": "string",
+      "description": "What this project adds (French)"
+    },
+    {
+      "name": "detected_by",
+      "type": "string",
+      "description": "How the entry was found (French)"
+    },
+    {
+      "name": "osm_status",
+      "type": "string",
+      "description": "Comparison with OpenStreetMap coastlines (French)"
+    },
+    {
+      "name": "remarks",
+      "type": "string",
+      "description": "Notes (French)"
+    },
+    {
+      "name": "added_in",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+      },
+      "description": "Version that added the entry"
+    },
+    {
+      "name": "changed_in",
+      "type": "string",
+      "constraints": {
+        "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+      },
+      "description": "Last version that changed the entry"
+    },
+    {
+      "name": "novelty",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "known",
+          "first_scientific_report",
+          "first_report"
+        ]
+      },
+      "description": "known: emergence already reported in the literature; first_scientific_report: the land appears on maps (e.g. OpenStreetMap) or in grey literature or a dataset, but its emergence is first reported here; first_report: no prior mention found anywhere"
+    },
+    {
+      "name": "prior_mentions_checked",
+      "type": "string",
+      "description": "For entries not 'known': date of the prior-mention search and the sources checked, with what was found (French)"
+    }
+  ],
+  "rules": [
+    "year_min <= year_max when both are given",
+    "since_1972 is true when year_min >= 1973 and false when year_max <= 1971",
+    "evidence_level B or C requires source",
+    "evidence_level A requires image_check",
+    "status retracted requires remarks",
+    "every identifier in data/id_registry.txt is present (entries are never deleted)"
+  ]
+}
