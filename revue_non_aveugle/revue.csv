@@ -1,0 +1,5 @@
+ordre,statut_methode,surface_km2,lon,lat,verdict_revue,observation
+2,revelee_candidate,0.05,-41.41713,63.88224,fausse,"affleurement rocheux au bord d'un glacier en 2022, sans eau autour (contour au bord est de la cellule)"
+17,revelee_candidate,5.4978,-39.56464,65.62993,fausse,"corps rocheux allongé encore au contact de la glace de glacier à son extrémité nord-ouest et sur son flanc nord-est en 2022 (la glace de mélange au sud est prise pour de l'eau)"
+20,revelee_candidate,0.3209,-52.36541,71.72823,fausse,"glace couverte de débris (moraine médiane) au front d'un glacier vêlant ; aucune terre"
+18,preexistante,2.6509,-39.75417,65.36108,oubli (ile de reference manquee),"l'île relevée en aveugle (révélée, 2,5 km²) est bien délimitée par la méthode mais classée préexistante : la glace de glacier qui la bordait à l'ouest en 1985 n'est pas comptée comme reliante (trop peu d'observations 1984-1990 ou glace vue ouverte au moins une fois)"
