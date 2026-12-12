@@ -1,0 +1,21 @@
+{
+ "date_controle": "2026-11-09",
+ "methode": "API OpenStreetMap 0.6 (map.json sur une boite d'environ 2,7 km autour du point, relation/full.json, way/history.json, chainage des chemins natural=coastline jusqu'a fermeture ou 40 chemins). Overpass indisponible ce soir-la (serveurs satures, 502/504).",
+ "candidats": {
+  "W02": {"osm": "ile de lac (pas de cote marine) ; relation Alsek Lake presente", "note": "ile publiee (Prow Knob, NASA Earth Observatory 2025) : pas une premiere mention"},
+  "W04": {"osm": "anneau de cote ferme de 4,0 km2 (chemins 28946889 + 1033696689), sans nom", "historique": "geometrie issue du Prototype Global Shoreline (PGS, source Landsat 7 vers 2000), importee le 2008-12-12 ; decoupage en deux chemins le 2022-02-21 sans changement de forme", "lecture": "deja ile vers 2000 d'apres le PGS"},
+  "W05": {"osm": "anneau de cote ferme de 0,047 km2 (chemin 878948573), sans nom", "historique": "cree le 2020-11-29 (pikappa79)"},
+  "W06": {"osm": "anneau de cote ferme de 2,9 km2 (chemins 28946651 + 1033696690), sans nom", "historique": "geometrie PGS importee le 2008-12-12 (chemin ferme de 110 noeuds), decoupee le 2022-02-21", "lecture": "deja ile vers 2000 d'apres le PGS"},
+  "W07": {"osm": "mer (a droite de la cote continentale 28946653, a 252 m) : ile absente d'OSM"},
+  "W08": {"osm": "terre continentale (a gauche de la cote 28946653, chaine de plus de 40 chemins) : ile non separee dans OSM"},
+  "W11": {"osm": "terre d'une grande masse (chaine de plus de 40 chemins), hors du glacier Zachariae Isstrom et de Lambert Land : ile non separee dans OSM"},
+  "W20": {"osm": "a l'interieur de l'ile Tsikiviitsor (relation 10780832, 471 km2) : ilot non separe dans OSM"},
+  "W21": {"osm": "a l'interieur de l'ile Tsikiviitsor (471 km2) et d'un polygone de glacier (chemin 238252081, 102 km2) : ilot non separe dans OSM"},
+  "W27": {"osm": "a l'interieur de Uunartoq Qeqertaq (Warming Island, chemin 195337046, 19,5 km2)", "note": "partie d'une ile publiee (Z10) : pas une premiere mention"},
+  "W28": {"osm": "idem W27", "note": "partie de Z10"},
+  "W29": {"osm": "idem W27", "note": "partie de Z10"},
+  "W30": {"osm": "terre d'une grande masse (plus de 40 chemins), hors du fjord Kangerlussuaq et du glacier Hutchinson : non separee dans OSM"},
+  "W31": {"osm": "idem W30 : non separee dans OSM"},
+  "T18": {"osm": "anneau de cote ferme de 3,0 km2 (chemin 879406164), place=island, name=Simiilagajia", "historique": "cree le 2020-11-30 (pikappa79, source gadm_v0dot9, note 'may be inaccurate') ; nom ajoute le 2026-01-20 (borovac) d'apres Nunat Aqqi (registre officiel des noms groenlandais) : type 'O' (ile), old_name 'Simitakaja' en orthographe d'avant 1973, variantes Simiitakajaa, Tsimiilagajja", "lecture": "ile connue et nommee avant 1973, rattachee au glacier en 1985 d'apres la lecture en aveugle, entouree d'eau en 2022 : ile reapparue, pas une ile jamais decrite"}
+ }
+}

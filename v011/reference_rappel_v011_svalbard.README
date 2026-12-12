@@ -1,0 +1,2 @@
+# Liste figée le 28 novembre 2026 vers 10 h 50 (heure de Paris), avant tout calcul v0.10 ou v0.11 dans ces fenêtres.
+Requête : https://next.api.npolar.no/placename/?area=Svalbard (17 152 noms lus par pages de 50) ; filtre : terrain øy, holme, øygruppe, skjer ; nom officiel depuis 1985 ; description ou origine mentionnant le retrait d'un glacier, une émergence ou un front glaciaire. Exclusion : à moins de 30 km d'une donnée de développement (zones nh, cellules p1, catalogue).

@@ -1,0 +1,42 @@
+window,status,area_km2,dist_cat_m,contact_glace,lon,lat,hors_listes,wid,verdict,confiance,observation
+G_A01,revelee_candidate,0.065,3132,False,-138.09038,59.15275,True,W01,faux,1.0,aucune terre visible dans le contour (glace flottante sur le lac)
+G_A01,revelee_candidate,4.664,1347,False,-138.06226,59.19436,True,W02,vrai,1.0,"Prow Knob : île de lac (relief végétalisé) presque isolée en 2022 ; c'est l'île publiée G_A01, dont la coordonnée du catalogue est décalée de 1,3 km"
+G_A01,revelee_candidate,0.098,2460,False,-138.05157,59.17631,True,W03,faux,1.0,aucune terre visible dans le contour
+K01,revelee_candidate,3.617,2349,False,-54.49521,72.79364,True,W04,vrai,0.5,"terre en partie sous la glace en 1985, île entourée d'eau en 2022"
+K01,nee,0.051,1981,False,-54.42478,72.79053,True,W05,vrai,1.0,îlot rocheux sorti de sous le front du glacier
+K01,revelee_candidate,2.798,2537,False,-54.45247,72.77543,True,W06,vrai,0.5,"terre reliée au glacier en 1985, entourée d'eau en 2022"
+K01,nee,0.603,2593,False,-54.2653,72.78141,True,W07,vrai,0.5,"roche sous le glacier en 1985, île en 2022"
+K01,nee,0.27,1056,False,-54.35927,72.77368,True,W08,vrai,1.0,île rocheuse sortie de sous le glacier
+K14,revelee_candidate,0.119,4464,False,-19.16479,79.14147,True,W09,non tranché,0.5,"terre au bord de glace persistante (79° N), eau non visible"
+K14,revelee_candidate,0.07,3972,False,-19.22243,79.12309,True,W10,non tranché,0.5,rocher dans une glace persistante
+K17,revelee_candidate,0.869,24530,True,-20.5181,79.00855,True,W11,vrai,0.5,"terre entourée de neige ou de glace en 1985, d'eau en 2022"
+K17,revelee_candidate,1.432,4955,True,-19.16013,78.78591,True,W12,non tranché,0.5,terre dans une glace persistante aux deux époques
+K17,revelee_candidate,0.509,10367,False,-19.25277,78.68571,True,W13,faux,0.5,île préexistante dans la glace de mer persistante
+K17,revelee_candidate,0.503,1937,False,-20.71946,78.764,True,W14,faux,0.5,île préexistante dans la glace de mer persistante
+K17,revelee_candidate,0.063,1265,False,-20.89494,78.77965,True,W15,non tranché,0.5,bande de terre au bord d'une terre plus grande
+K17,revelee_candidate,0.458,7260,False,-21.02023,78.70629,True,W16,faux,1.0,île préexistante dans la glace de mer persistante
+K17,revelee_candidate,4.044,8968,False,-20.89543,78.67329,True,W17,faux,1.0,île préexistante dans la glace de mer persistante
+K17,revelee_candidate,0.268,9040,False,-20.98669,78.687,True,W18,faux,1.0,île préexistante dans la glace de mer persistante
+K17,revelee_candidate,0.064,13533,False,-20.95236,78.64554,True,W19,faux,1.0,île préexistante dans la glace de mer persistante
+K27,nee,0.054,1096,False,-40.24839,64.50883,True,W20,vrai,0.5,îlot rocheux devant un front glaciaire
+K27,revelee_candidate,0.15,2113,False,-40.21899,64.50354,True,W21,vrai,0.5,îlots rocheux devant un front glaciaire
+K35,nee,0.061,3963,False,97.9293,79.82433,True,W22,faux,0.5,contour sur de la glace
+K35,revelee_candidate,1.683,2308,False,97.72471,79.87598,True,W23,non tranché,0.5,frange côtière englacée
+Z01,nee,0.121,6076,False,58.82303,75.72218,True,W24,faux,1.0,eau turbide au pied d'un versant
+Z02,nee,0.054,2982,False,60.22059,75.95963,True,W25,faux,1.0,eau près d'une côte
+Z08,revelee_candidate,0.054,3909,False,-20.71625,78.7437,True,W26,faux,1.0,"terre présente aux deux époques, entourée de glace"
+Z10,revelee_candidate,3.17,1533,False,-21.81694,71.50346,True,W27,vrai,0.5,"terre bordée par un glacier en 1989, par l'eau en 2022"
+Z10,revelee_candidate,2.969,1982,False,-21.93275,71.4854,True,W28,vrai,0.5,"terre bordée par un glacier en 1989, par l'eau en 2022"
+Z10,revelee_candidate,0.679,2580,False,-21.87334,71.45914,True,W29,vrai,0.5,"terre bordée par la glace en 1985-1989, par l'eau en 2022"
+Z11,revelee_candidate,0.249,3024,False,-32.04453,68.08072,True,W30,vrai,0.5,"rocher sous la glace en 1986, entouré d'eau en 2022"
+Z11,revelee_candidate,0.645,1440,False,-32.05164,68.07036,True,W31,vrai,0.5,"rochers sous la glace en 1985-1986, entourés d'eau en 2022"
+Z11,revelee_candidate,0.083,4713,False,-32.14433,68.02429,True,W32,non tranché,0.5,terre encore au bord du glacier
+ZH02,revelee_candidate,93.867,17823,False,-21.16038,76.58658,True,W33,non tranché,1.0,images finales nuageuses
+ZH02,revelee_candidate,0.07,29241,False,-21.06051,76.60682,True,W34,non tranché,1.0,images finales nuageuses
+ZH02,revelee_candidate,0.057,20207,False,-22.99003,76.69983,True,W35,faux,0.5,contour sur glaces flottantes
+ZH02,revelee_candidate,0.152,29094,False,-21.10716,76.49369,True,W36,non tranché,1.0,images finales nuageuses
+ZH02,revelee_candidate,0.104,10103,False,-22.36519,76.61963,True,W37,non tranché,1.0,images finales nuageuses
+ZH02,revelee_candidate,22.64,18878,False,-21.42073,76.48964,True,W38,faux,1.0,grande île préexistante entourée de banquise en 1986
+ZH02,revelee_candidate,0.189,15917,False,-21.76016,76.42254,True,W39,faux,0.5,bande de terre rattachée au versant
+ZH02,revelee_candidate,0.233,14765,False,-21.81103,76.42379,True,W40,faux,1.0,presqu'île
+ZH02,revelee_candidate,1.82,13894,True,-21.85782,76.41512,True,W41,faux,0.5,terre encore au contact du glacier

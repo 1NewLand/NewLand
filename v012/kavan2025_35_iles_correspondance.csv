@@ -1,0 +1,23 @@
+kavan_no,kavan_status_region,catalogue_ids,source_ids,basis
+1,first reported by Kavan et al. 2025 (Table S2),TN-0035,K01,identifier and coordinates of Table S2
+11,first reported by Kavan et al. 2025 (Table S2),TN-0036,K11,identifier and coordinates of Table S2
+12,first reported by Kavan et al. 2025 (Table S2),TN-0037,K12,identifier and coordinates of Table S2
+13,first reported by Kavan et al. 2025 (Table S2),TN-0038,K13,identifier and coordinates of Table S2
+14,first reported by Kavan et al. 2025 (Table S2),TN-0039,K14,identifier and coordinates of Table S2
+15,first reported by Kavan et al. 2025 (Table S2),TN-0040,K15,identifier and coordinates of Table S2
+16,first reported by Kavan et al. 2025 (Table S2),TN-0041,K16,identifier and coordinates of Table S2
+17,first reported by Kavan et al. 2025 (Table S2),TN-0042,K17,identifier and coordinates of Table S2
+26,first reported by Kavan et al. 2025 (Table S2),TN-0043,K26,identifier and coordinates of Table S2
+27,first reported by Kavan et al. 2025 (Table S2),TN-0044,K27,identifier and coordinates of Table S2
+28,first reported by Kavan et al. 2025 (Table S2),TN-0045,K28,identifier and coordinates of Table S2
+29,first reported by Kavan et al. 2025 (Table S2),TN-0046,K29,identifier and coordinates of Table S2
+35,first reported by Kavan et al. 2025 (Table S2),TN-0047,K35,identifier and coordinates of Table S2
+2-10,"west Greenland, earlier literature (Fig. 4a, yellow)",TN-0021 TN-0022 TN-0023 TN-0024 TN-0025 TN-0026 TN-0030 TN-0033 TN-0080,Z21 Z22 Z23 Z24 Z25 Z26 Z30 Z33 ZH01,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper
+18-19,"north-east Greenland, 79°N, earlier literature",TN-0008 TN-0009,Z08 Z09,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper
+20-23,"north-east Greenland, 76-77°N, earlier literature",TN-0081 TN-0082 TN-0084 TN-0085,ZH02 ZH03 ZH05 ZH06,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper
+24,"east Greenland, earlier literature",TN-0010,Z10,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper
+25,"south-east Greenland, earlier literature",TN-0011,Z11,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper
+30,"Svalbard, earlier literature",TN-0086,ZH07,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper
+31,"Franz Josef Land, earlier literature",TN-0005 TN-0006,Z05 Z06,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper
+32-33,"Novaya Zemlya, earlier literature",TN-0002 TN-0003,Z02 Z03,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper
+34,"Severnaya Zemlya, earlier literature",TN-0087 TN-0088,ZH08 ZH09,attribution by position on Fig. 4a and by separation period (2000-2020); the island numbers of Fig. 4a are not tabulated in the paper

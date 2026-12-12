@@ -1,0 +1,132 @@
+{
+ "V7N64465W040446": {
+  "region": "Groenland (sud-est, archipel Søren Norby)",
+  "osm": "côte fermée sans nom (chemin 984998651, créé le 20 septembre 2021) ; relations voisines : île Tsikiviitsor (r10780832), archipel Søren Norby Islands (r13114407)",
+  "kavan_m": 88,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue (Ziaja et Ostafin 2019, Ziaja et Haska 2023, Kavan et al. 2025) : absente ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : trait à 88 m (côte tracée, île non listée) ; OpenStreetMap : îlot cartographié en 2021 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Søren Norby, Umiivik, billets de Pelto sur le sud-est (Puisortoq, Apuserajik, Tingmiarmit) : aucune mention de cette île",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois"
+ },
+ "V7N74817W056635": {
+  "region": "Groenland (baie de Melville, glacier Sermersuaq)",
+  "osm": "côte fermée sans nom (chemin 878948649, créé le 29 novembre 2020)",
+  "kavan_m": 986,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente ; nouvelles côtes 2000-2020 de Kavan et al. : aucune à moins de 986 m (séparation antérieure à 2000) ; OpenStreetMap : îlot cartographié en 2020 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Hayes Gletscher, Kjer, Steenstrup, Hovgaard Kystland (billet du 6 juillet 2026), Alison, Kong Oscar : aucune mention de cette île",
+  "remarks": "île présente sur la carte OSM, émergence décrite ici pour la première fois"
+ },
+ "V7N73519W055500": {
+  "region": "Groenland (nord-ouest, baie Kangerlussuaq)",
+  "osm": "côte fermée sans nom de 4,27 km² (chemin 878948639, créé le 29 novembre 2020, source PGS)",
+  "kavan_m": 1560,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente ; nouvelles côtes 2000-2020 de Kavan et al. : aucune à moins de 1,56 km (séparation antérieure à 2004) ; OpenStreetMap : île cartographiée en 2020 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Kakivfaat Sermiat, Kakiffaat, Ussing Bræer, îles nouvelles d'Upernavik ; ZH01 (Ziaja et Haska 2023) est une autre île, à 7 km : aucune mention de cette île",
+  "remarks": "île présente sur la carte OSM, détachement du glacier décrit ici pour la première fois"
+ },
+ "V7N61440W042578": {
+  "region": "Groenland (sud-est, baie Isortoq)",
+  "osm": "côte fermée sans nom (chemin 705889695, créé le 20 juillet 2019)",
+  "kavan_m": 84,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente (K29 à 1,2 km est une autre île) ; nouvelles côtes 2000-2020 de Kavan et al. : trait à 84 m ; OpenStreetMap : îlot cartographié en 2019 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Isortoq, Anorituup Kangerlua (Anoritup) : aucune mention de cette île",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois"
+ },
+ "V7N67816W032557": {
+  "region": "Groenland (est, Nordre Parallelgletsjer)",
+  "osm": "côte fermée sans nom (chemin 1469405347, créé le 22 janvier 2026)",
+  "kavan_m": 199,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente ; nouvelles côtes 2000-2020 de Kavan et al. : trait à 199 m ; OpenStreetMap : îlot cartographié en 2026 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Nordre Parallelgletsjer ; billet de Pelto sur Hutchinson et Polaric (2019), dont les îles sont à une trentaine de kilomètres : aucune mention de cette île",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois"
+ },
+ "V7N76204W061000": {
+  "region": "Groenland (nord-ouest, Qimusseriarsuaq, Rink Gletscher)",
+  "osm": "côte fermée sans nom (chemin 29209289, créé le 23 décembre 2008 depuis le trait de côte PGS, révisé en 2019)",
+  "kavan_m": 196,
+  "novelty": "known",
+  "checked": "2026-11-10 : listes du catalogue (Ziaja et Ostafin 2019, Ziaja et Haska 2023, Kavan et al. 2025) : absente ; nouvelles côtes 2000-2020 de Kavan et al. : trait à 196 m ; OpenStreetMap : île du trait de côte PGS (chemin 29209289, 2008) ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu : île décrite par Pelto le 22 novembre 2013 (texte lu, images 1999 et 2013 vues et comparées à OSM)",
+  "remarks": "Émergence signalée par M. Pelto (blog, 2013) : petite péninsule de la marge est du glacier en 1999, « île libérée de la calotte » en 2013 (flèche jaune). Identification par comparaison des images 1999 et 2013 du billet avec la carte OSM (même pointe, au nord-ouest de la péninsule qui borde la baie à l'est). Aucune publication à comité de lecture identifiée. Île déjà dans le trait de côte PGS (imagerie vers 2000).",
+  "prior_source": {
+   "citation": "Pelto M. (2013). Rink Gletscher, Retreat NW Greenland. Blog From a Glacier's Perspective (AGU), 22 novembre 2013 (littérature grise)",
+   "url": "https://glacierchange.blog/2013/11/22/rink-gletscher-retreat-nw-greenland/",
+   "kind": "littérature grise (blog)"
+  }
+ },
+ "V7N61446W042577": {
+  "region": "Groenland (sud-est, baie Isortoq)",
+  "osm": "côte fermée sans nom de 0,094 km² (chemin 705889694, créé le 20 juillet 2019)",
+  "kavan_m": 104,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente (K29 à 1,1 km à l'est et TN-0116 à 670 m au sud sont d'autres îles) ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : trait à 104 m (côte tracée, île non listée) ; OpenStreetMap : îlot cartographié en 2019 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Isortoq, Anorituup Kangerlua (Anoritup) : aucune mention de cette île",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois"
+ },
+ "V7N76217W066626": {
+  "region": "Groenland (nord-ouest, De Dødes Fjord, glacier Sermersuaq)",
+  "osm": "côte fermée sans nom de 0,166 km² (chemin 1171880877, créé le 12 mai 2023)",
+  "kavan_m": 187,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : trait à 187 m (glacier NW_NONAME3, côte tracée, île non listée) ; OpenStreetMap : îlot cartographié en 2023 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : De Dødes Fjord, Kap York, Petowik, Pituffik : aucune mention de cette île",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois"
+ },
+ "V7N60119W043366": {
+  "region": "Groenland (sud, détroit Ikerasassuaq / Prins Christian Sund, glacier Sermeq Kujalleq)",
+  "osm": "côte fermée sans nom de 0,099 km² (chemin 1154849198, créé le 16 mars 2023)",
+  "kavan_m": 73,
+  "novelty": "known",
+  "checked": "2026-11-10 : listes du catalogue : absente ; nouvelles côtes 2000-2020 de Kavan et al. : trait à 73 m (glacier RGI60-05.04361) ; OpenStreetMap : îlot cartographié en 2023 (chemin 1154849198) ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu : île en formation décrite par Pelto le 19 mars 2018 (texte lu, image 1999-2013-2017 vue et comparée à OSM)",
+  "remarks": "Île en formation signalée par M. Pelto (blog, 2018) : « Island 2 », sortie de sous la glace vers 2013 à la marge est du front, encore au contact du glacier en 2017. Même glacier, même rive et même époque (images 1999, 2013 et 2017 du billet comparées à la carte OSM). Aucune publication à comité de lecture identifiée.",
+  "prior_source": {
+   "citation": "Pelto M. (2018). Sermeq Kuadtleq, Greenland Retreat Island Development Nunatak Expansion. Blog From a Glacier's Perspective (AGU), 19 mars 2018 (littérature grise)",
+   "url": "https://glacierchange.blog/2018/03/19/sermeq-kuadtleq-greenland-retreat-island-development-nunatak-expansion/",
+   "kind": "littérature grise (blog)"
+  }
+ },
+ "V7N61034W046749": {
+  "region": "Groenland (sud, baie Qalerallit Imaa, glacier Qalerallit Sermiat)",
+  "osm": "côte fermée sans nom de 0,087 km² (chemin 939243932, créé le 5 mai 2021)",
+  "kavan_m": 70,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : trait à 70 m (glacier Qalerallit Sermiat, côte tracée, île non listée) ; OpenStreetMap : îlot cartographié en 2021 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Qalerallit Sermia (« Qaleraliq Glacier » de Pelto, billet du 6 décembre 2012) : le site figure sur les images du billet, au front et au sud-ouest du nunatak B en 2012, sans île décrite",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois Le site figure sur les images du billet de M. Pelto sur « Qaleraliq Glacier » (6 décembre 2012 ; le billet place ce glacier dans le fjord de Tasermiut, mais la disposition des nunataks A à D est celle de Qalerallit Sermia) : en 2012 l'emplacement est encore au front, au sud-ouest du nunatak B, et aucune île n'y est décrite."
+ },
+ "V7N79104W019193": {
+  "region": "Groenland (nord-est, front de Zachariae Isstrøm)",
+  "osm": "îlot (place=islet) de 0,198 km², côte fermée sans nom (chemin 657287297, créé le 23 décembre 2018)",
+  "kavan_m": 463,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente (K14, île de 34 km² publiée par Kavan et al., est à 5,5 km) ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : trait le plus proche à 463 m (Zachariae Isstrøm) ; OpenStreetMap : îlot cartographié en 2018 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Zachariae Isstrøm (billet de Pelto de 2012, animation NASA SVS 1999-2022, articles sur le recul de 2012-2015), 79N : aucune mention de cette île",
+  "remarks": "îlot présent sur la carte OSM depuis 2018, émergence décrite ici pour la première fois ; la glace qui l'entourait jusqu'en 2000 pouvait appartenir à la langue flottante de Zachariae Isstrøm (genèse G5 possible)"
+ },
+ "V7N79109W019202": {
+  "region": "Groenland (nord-est, front de Zachariae Isstrøm)",
+  "osm": "îlot (place=islet) de 0,235 km², côte fermée sans nom (chemin 657287298, créé le 23 décembre 2018)",
+  "kavan_m": 21,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : trait à 21 m (Zachariae Isstrøm, côte tracée, île non listée) ; OpenStreetMap : îlot cartographié en 2018 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Zachariae Isstrøm (billet de Pelto de 2012, animation NASA SVS 1999-2022, articles sur le recul de 2012-2015), 79N : aucune mention de cette île",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois ; voisin de TN-0121 (580 m) ; langue flottante possible (genèse G5)"
+ },
+ "V7N78732W020781": {
+  "region": "Groenland (nord-est, Zachariae Isstrøm, à 5 km au sud de Z08)",
+  "osm": "île (place=island) de 9,17 km², côte fermée sans nom (chemin 657202127, créé le 23 décembre 2018)",
+  "kavan_m": 5681,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente (Z08 et Z09, îles publiées voisines, sont à 5 et 3,4 km) ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : aucune à moins de 5,7 km (la côte de l'île bordait déjà la plate-forme de glace en 2000) ; OpenStreetMap : île cartographiée en 2018 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Zachariae Isstrøm, Schnauder Ø (180 km², 78,82° N 19,46° O, une autre île), Franske Øer ; catalogue des noms de lieux du GEUS (Higgins 2010) dépouillé en partie seulement : aucun nom ni mention trouvés ; l'île est sans nom dans OSM",
+  "remarks": "île présente sur la carte OSM, libérée de la plate-forme de glace de Zachariae Isstrøm entre 2014 et 2020, décrite ici pour la première fois ; genèse G5 possible (plate-forme de glace)"
+ },
+ "V7N78990W019193": {
+  "region": "Groenland (nord-est, Zachariae Isstrøm, îles Achton Friis)",
+  "osm": "côte fermée sans nom de 0,050 km² (chemin 1153378833, créé le 11 mars 2023), dans l'emprise de l'archipel Achton Friis",
+  "kavan_m": 52,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente (K15 à 1,1 km et K16 à 2,1 km sont d'autres îles) ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : trait à 52 m (Zachariae Isstrøm, côte tracée, île non listée) ; OpenStreetMap : îlot cartographié en 2023 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : Zachariae Isstrøm, îles Achton Friis, Schnauder Ø (NASA SVS 1999-2022) : aucune mention de cette île",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois"
+ },
+ "V7N76250W066820": {
+  "region": "Groenland (nord-ouest, De Dødes Fjord)",
+  "osm": "côte fermée sans nom de 0,220 km² (chemin 1171880879, créé le 12 mai 2023)",
+  "kavan_m": 203,
+  "novelty": "first_scientific_report",
+  "checked": "2026-11-10 : listes du catalogue : absente (TN-0118 à 6,3 km est une autre île du même fjord) ; nouvelles côtes 2000-2020 de Kavan et al. (Zenodo 14538245) : trait à 203 m (glacier NW_NONAME3, côte tracée, île non listée) ; OpenStreetMap : îlot cartographié en 2023 ; 2026-11-14 : blog « From a Glacier's Perspective » de M. Pelto (liste des îles nouvelles du 20 octobre 2017 et billets sur les glaciers de la région), Consensus (29 articles sur les îles nouvelles et le recul des glaciers au Groenland), recherche web par nom de glacier et de lieu ; lieux cherchés : De Dødes Fjord, Kap York, Petowik, Pituffik : aucune mention de cette île",
+  "remarks": "côte présente dans un jeu de données, émergence décrite ici pour la première fois"
+ }
+}

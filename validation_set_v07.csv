@@ -1,0 +1,51 @@
+source_id,persistent_id,name,lat,lon,area_km2,year_min,year_max,source,set,reason,fine_tile,large_tile
+Z08,TN-0008,,78.78167,-20.76,1.7,2013,2015,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F+0480-1140,L+0500-1200
+Z09,TN-0009,,78.77028,-20.84972,3.6,2013,2015,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F+0480-1140,L+0400-1200
+Z10,TN-0010,Warming,71.48667,-21.85639,18.7,2004,2004,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",dev,île vue pendant le développement (tuiles de développement),F+0780-1860,L+0700-1900
+Z11,TN-0011,Kap Deichmann,68.05167,-32.04944,3.7,2016,2017,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",dev,île vue pendant le développement (tuiles de développement),F+0510-2370,L+0500-2400
+Z12,TN-0012,Sipulik,65.03,-40.12,4.7,,1972,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",N,île publiée comme formée avant 1981,F+0210-2760,L+0200-2800
+Z13,TN-0013,Umanaq,72.82611,-54.54556,0.7,1963,1976,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",dev,île vue pendant le développement (tuiles de développement),F-0330-1860,L-0400-1900
+Z14,TN-0014,Umanaq,72.84,-54.5675,6.1,1963,1976,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",dev,île vue pendant le développement (tuiles de développement),F-0330-1860,L-0400-1900
+Z15,TN-0015,Nunnatarsuaq,72.93889,-54.70556,8.2,1976,1985,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",N2,formée avant 1985 (limite de la référence R84),F-0330-1860,L-0400-1900
+Z16,TN-0016,Naujavigssuaq,72.97278,-54.78361,2.8,1963,1976,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",N,île publiée comme formée avant 1981,F-0330-1860,L-0400-1900
+Z17,TN-0017,Nunatakavsak,74.69389,-56.75694,7.0,,1985,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",dev,île vue pendant le développement (tuiles de développement),F-0360-1650,L-0400-1700
+Z18,TN-0018,Hovgård Kystland,74.71583,-56.97278,30.9,,1985,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",N2,formée avant 1985 (limite de la référence R84),F-0360-1650,L-0400-1700
+Z19,TN-0019,Kiataussaptimilia,74.78139,-57.12306,3.7,1984,1985,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",exclue,date publiée chevauchant la référence 1984-1990,F-0360-1650,L-0400-1700
+Z20,TN-0020,Red Head,75.09806,-58.03583,6.6,,1985,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",N2,formée avant 1985 (limite de la référence R84),F-0390-1590,L-0400-1600
+Z21,TN-0021,,75.07889,-58.06139,1.9,2005,2005,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F-0390-1590,L-0400-1600
+Z22,TN-0022,,75.06583,-58.09028,5.6,2005,2005,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F-0390-1590,L-0400-1600
+Z23,TN-0023,,75.17444,-57.8725,4.2,2017,2017,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F-0360-1590,L-0400-1600
+Z24,TN-0024,Tugtuligssûp,75.30333,-58.315,17.4,2014,2014,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F-0390-1560,L-0400-1600
+Z25,TN-0025,,75.76861,-59.19667,6.5,2003,2003,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F-0390-1530,L-0400-1600
+Z26,TN-0026,Ivnârqigsorssuaq,75.82139,-59.21278,2.7,2014,2014,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F-0390-1500,L-0400-1500
+Z27,TN-0027,,76.1675,-61.21778,0.8,,1973,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",N,île publiée comme formée avant 1981,F-0450-1470,L-0500-1500
+Z28,TN-0028,,76.16667,-61.45778,3.4,1983,1988,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",exclue,date publiée chevauchant la référence 1984-1990,F-0450-1470,L-0500-1500
+Z29,TN-0029,,76.16694,-61.52361,1.3,1989,1990,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",exclue,date publiée chevauchant la référence 1984-1990,F-0450-1470,L-0500-1500
+Z30,TN-0030,,76.25278,-61.99389,0.6,2009,2010,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F-0450-1440,L-0500-1500
+Z31,TN-0031,,76.2325,-62.09583,6.6,1988,1988,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",exclue,date publiée chevauchant la référence 1984-1990,F-0450-1440,L-0500-1500
+Z32,TN-0032,,76.22083,-62.58194,8.8,,1972,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",N,île publiée comme formée avant 1981,F-0480-1440,L-0500-1500
+Z33,TN-0033,,76.16889,-66.30472,1.5,2006,2007,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",P,séparation publiée en 1991 ou après,F-0570-1410,L-0600-1500
+Z34,TN-0034,Josephine Peary Ø,77.61639,-66.8425,16.8,1982,1987,"Ziaja & Ostafin 2019, Ambio 48:25-34, tableau 1",exclue,date publiée chevauchant la référence 1984-1990,F-0510-1260,L-0600-1300
+K01,TN-0035,,72.78528,-54.36194,0.5,2006,2006,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",dev,île vue pendant le développement (tuiles de développement),F-0330-1860,L-0400-1900
+K11,TN-0036,,81.46722,-26.65889,1.4,2008,2008,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0270-0900,L+0200-0900
+K12,TN-0037,,81.46417,-26.49667,2.8,2007,2007,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0270-0900,L+0200-0900
+K13,TN-0038,,81.76222,-14.6325,2.8,2016,2016,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0450-0780,L+0400-0800
+K14,TN-0039,,79.14389,-19.38722,34.0,2012,2012,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0480-1080,L+0500-1100
+K15,TN-0040,,78.99833,-19.16889,0.7,2012,2012,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0510-1080,L+0500-1100
+K16,TN-0041,Achtonfriis,78.96028,-19.225,8.2,2012,2012,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0510-1110,L+0500-1100
+K17,TN-0042,Schnauders,78.77917,-19.43806,182.2,2012,2012,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0510-1110,L+0500-1100
+K26,TN-0043,,67.38333,-33.39944,23.7,2014,2015,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0480-2460,L+0400-2500
+K27,TN-0044,,64.52,-40.25472,0.7,2017,2017,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",dev,île vue pendant le développement (tuiles de développement),F+0210-2820,L+0200-2800
+K28,TN-0045,,63.75917,-40.5675,1.7,2003,2004,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0210-2910,L+0200-2900
+K29,TN-0046,,61.44778,-42.55556,0.7,2004,2004,"Kavan et al. 2025, Nat. Clim. Change 15:528-537, tableau S2",P,séparation publiée en 1991 ou après,F+0120-3180,L+0100-3200
+ZH01,TN-0080,,73.45972,-55.4425,0.4,2013,2013,"Ziaja & Haska 2023, Land Degrad. Dev. 34:1984-1990, tableau ",P,séparation publiée en 1991 ou après,F-0330-1800,L-0400-1800
+ZH02,TN-0081,Lindhard Ø,76.51556,-22.24722,248.0,2019,2019,"Ziaja & Haska 2023, Land Degrad. Dev. 34:1984-1990, tableau ",P,séparation publiée en 1991 ou après,F+0540-1380,L+0500-1400
+ZH03,TN-0082,,76.52583,-22.34722,0.5,2019,2019,"Ziaja & Haska 2023, Land Degrad. Dev. 34:1984-1990, tableau ",P,séparation publiée en 1991 ou après,F+0540-1380,L+0500-1400
+ZH04,TN-0083,Braeoerne,76.76306,-22.16583,3.2,1997,1997,"Ziaja & Haska 2023, Land Degrad. Dev. 34:1984-1990, tableau ",P,séparation publiée en 1991 ou après,F+0540-1350,L+0500-1400
+ZH05,TN-0084,South Brae,76.72278,-22.10694,1.7,2001,2001,"Ziaja & Haska 2023, Land Degrad. Dev. 34:1984-1990, tableau ",P,séparation publiée en 1991 ou après,F+0540-1350,L+0500-1400
+ZH06,TN-0085,,76.74556,-22.21111,1.15,2021,2021,"Ziaja & Haska 2023, Land Degrad. Dev. 34:1984-1990, tableau ",P,séparation publiée en 1991 ou après,F+0540-1350,L+0500-1400
+P_MB01,TN-0089,,74.7262,-56.54,0.08,2012,2014,"Ce travail (pilote de la baie de Melville, candidate C4) ; c",dev,île vue pendant le développement (tuiles de développement),F-0360-1650,L-0400-1700
+W04,TN-0107,,72.79364,-54.49521,3.6,1997,2003,,dev,île vue pendant le développement (tuiles de développement),F-0330-1860,L-0400-1900
+W06,TN-0108,,72.77543,-54.45247,2.8,1988,1997,,dev,île vue pendant le développement (tuiles de développement),F-0330-1860,L-0400-1900
+W05,TN-0109,,72.79053,-54.42478,0.05,1997,2000,,dev,île vue pendant le développement (tuiles de développement),F-0330-1860,L-0400-1900
+W08,TN-0110,,72.77368,-54.35927,0.27,2009,2013,,dev,île vue pendant le développement (tuiles de développement),F-0330-1860,L-0400-1900
