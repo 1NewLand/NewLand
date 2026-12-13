@@ -1,15 +1,15 @@
-# Independent test of NewLand v0.6.1 (Greenland marine glacier margins)
+# Validation material
 
-Pre-registered in `protocol/PROTOCOLE.md` (entries v0.6, v0.6.1 and the seal of 9 November 2026). Result: **fail**.
-
-| File | Content |
+| File or folder | Content |
 |---|---|
-| `sample_cells.csv`, `design.json`, `frame_cells.csv` | Sampling frame (850 cells after exclusions), strata A (402) and B (448), the 60 cells drawn (seed 20261108) |
-| `releve_lecteur1.csv`, `LECTURE.md` | Blind reading (reader 1), sealed before the method was run; fingerprints in `protocol/preregistration/` |
-| `labels*.json`, `planches/` | Scene dates and the image sheets used for the reading (TM 1984–1990, Sentinel-2 2022–2025, 1 km grid) |
-| `raw/SHA256_windows.txt` | Fingerprints of the 35 input windows (668 × 668 pixels at 30 m, EPSG:3413), regenerated in Earth Engine by `TN.testWinImg` in `pipeline/ee/tn_lib.js` |
-| `out/win_XX.gpkg` | Output of the frozen method for each window (layer `e8_islands`) |
-| `resultats_test_v06.json`, `correspondances.csv`, `detections_sans_correspondance.csv`, `cellules_evaluation.csv` | Estimation by `pipeline/python/evaluate_test_v06.py` |
-| `revue_non_aveugle/` | Review of the errors after the verdict, with the method's outlines in view (not blind) |
+| `SCREENING_TESTS.md` | Summary of the six pre-registered tests of the satellite screening (versions 0.5 to 0.11), with their intervals and records |
+| `osm_premieres_mentions_2026-11-09.json` | OpenStreetMap check of each candidate (v0.6): enclosing coastline, side of the nearest coastline, glacier and island relations, edit history |
+| `audit_anteriorite_methode_v061.md` | Prior-art audit of the method at five levels (variable, mechanism, structure, architecture, combination), with the searches made |
+| `controle_iles_hors_listes_independant.csv` | Islands detected outside the published lists in the development windows, with the visual verdict |
+| `series/<id>.png`, `series/labels.json` | Dated Landsat series (1985–2024, SWIR-NIR-red false colour, 6 km boxes, magenta circle on the candidate) behind the first reports and the candidates |
+| `v07/` | Greenland screening v0.7.0: validation set, verification register, re-reading of the disagreements, prior-mention records, image sheets, results (`RESULTATS_v07.md`) and the first-report sheets (`ILES_NOUVELLES_v07.md`) |
+| `v08/` | Reading sheet of the v0.8.0 test |
+| `v011/` | Framework, reference lists and journal of the pre-registered test of v0.11.0 |
+| `v012/` | Re-checks of 6 December 2026 (`VERIFICATIONS_2026-12-06.md`), correspondence with the 35 islands of Kavan et al. 2025, and the sheet for the author's second reading (`FICHE_RELECTURE_AUTEUR.md`) |
 
-To reproduce: export the windows with `TN.testWinImg` into `test_v06/raw/win_XX.tif`, then, from a working copy where `PROTOCOLE.md` and `scripts/` (the files of `pipeline/python` and `pipeline/ee/tn_lib.js`) sit at the root, run `python3 scripts/run_test_v06.py` (it refuses to run if the code fingerprints differ from the protocol) and `python3 scripts/evaluate_test_v06.py`.
+The journals of v0.7 and v0.11 are kept as written at the time; later corrections are listed in `CHANGELOG.md` and in `v012/`.
